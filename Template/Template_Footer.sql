@@ -18,8 +18,8 @@
 
     Expected flow:
         Template_Header.sql
-        SQLChecks\*.sql      (each wrapped in Check_Header.sql / Check_Footer.sql)
-        SQLInsights\*.sql    (each wrapped in Insight_Header.sql / Insight_Footer.sql)
+        SQLChecks\*.sql              (each wrapped in Check_Header.sql / Check_Footer.sql)
+        SQLChecks\SQLInsights\*.sql  (each wrapped in Insight_Header.sql / Insight_Footer.sql)
         Template_Footer.sql
 
     Notes:

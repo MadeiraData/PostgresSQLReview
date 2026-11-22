@@ -9,7 +9,7 @@
 ,[string]$CheckScriptsFilter = "*.sql"
 ,[string]$InsightTemplateHeaderFilePath = "Template/Insight_Header.sql"
 ,[string]$InsightTemplateFooterFilePath = "Template/Insight_Footer.sql"
-,[string]$InsightScriptsFolderPath = "SQLInsights\*"
+,[string]$InsightScriptsFolderPath = "SQLChecks\SQLInsights\*"
 ,[string]$InsightScriptsFilter = "*.sql"
 )
 
