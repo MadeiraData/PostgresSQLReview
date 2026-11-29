@@ -1,6 +1,13 @@
 
 /*
     DESCRIPTION:
+        1. Find the "deadlock detected" entries in the server log (on managed services, in the
+           provider's log viewer); they name the statements involved.
+        2. Have the application lock rows and tables in a consistent order, keep transactions
+           short, and index foreign key and filter columns so fewer rows are locked.
+        3. The counter is cumulative since the last statistics reset: record it now and confirm it
+           stops rising; the finding itself clears only after a reset.
+
         What This Means: Deadlocks were detected in one or more databases.
 
         A deadlock occurs when two or more sessions wait on each other in a cycle,

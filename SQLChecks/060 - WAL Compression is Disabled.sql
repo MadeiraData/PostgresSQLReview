@@ -1,5 +1,12 @@
 
 /* DESCRIPTION:
+        1. Turn on wal_compression (on, or lz4 or zstd on PostgreSQL 15 and later where the
+           server supports them), so full-page images in WAL are compressed and WAL,
+           replication and archive volume shrink; it applies with a reload, no restart.
+        2. On RDS, Azure or Cloud SQL, change it in the database parameter group.
+        3. Compression costs some CPU, so confirm the server has CPU headroom and compare
+           WAL volume and CPU before and after.
+
    What This Means: WAL compression is disabled. PostgreSQL is not configured
    to compress full-page images written to WAL.
 

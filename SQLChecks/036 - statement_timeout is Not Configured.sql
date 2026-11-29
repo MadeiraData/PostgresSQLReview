@@ -1,5 +1,12 @@
 
 /* DESCRIPTION:
+        1. Set statement_timeout for the application's database or login (for example 60
+           seconds, above its longest normal query), so runaway queries are cancelled.
+        2. Avoid one server-wide value; give batch, reporting and maintenance jobs no limit
+           or a longer one.
+        3. Agree the value with the application team first: a cancelled query returns an
+           error that the application must handle.
+
    What This Means: statement_timeout is not configured. This allows queries to
    run indefinitely unless they are cancelled manually or terminated by another
    mechanism.

@@ -1,5 +1,12 @@
 
 /* DESCRIPTION:
+        1. Review each setting that is waiting for a restart and confirm its new value is
+           wanted; revert any unwanted change and reload, so it is no longer pending.
+        2. Restart PostgreSQL in a maintenance window to apply the rest; on RDS, Aurora,
+           Azure or Cloud SQL, reboot the instance to apply pending parameter changes.
+        3. A restart briefly disconnects every session, so agree the timing with the
+           application team.
+
    What This Means: pending restart settings were detected. One or more
    PostgreSQL configuration parameters have been changed but require a server
    restart before the new values take effect.

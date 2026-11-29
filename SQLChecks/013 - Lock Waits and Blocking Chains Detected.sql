@@ -1,5 +1,11 @@
 /*
     DESCRIPTION:
+        1. Find the session at the head of the blocking chain and, after its owner agrees, cancel
+           it; if it is idle in a transaction, end the session (its open work is rolled back).
+        2. Keep transactions short and run schema changes off-peak with a short lock_timeout (a
+           few seconds), so they give up instead of making everyone queue behind them.
+        3. Turn on log_lock_waits (reload only) to record future waits. On RDS, Aurora, Azure or
+           Cloud SQL, change it in the database parameter group.
 
     What This Means: One or more sessions are currently waiting to acquire locks
         because other sessions (blockers) are holding conflicting locks. When a

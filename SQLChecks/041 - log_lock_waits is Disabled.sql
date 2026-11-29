@@ -1,5 +1,11 @@
 
 /* DESCRIPTION:
+        1. Turn on log_lock_waits, so sessions that wait longer than deadlock_timeout
+           (default 1 second) for a lock are logged; a reload is enough, no restart.
+        2. On RDS or Aurora change it in the DB parameter group (Azure: server parameters,
+           Cloud SQL: database flags).
+        3. It is on by default from PostgreSQL 19; on very busy systems, watch log volume.
+
    What This Means: log_lock_waits is disabled. PostgreSQL is not configured to
    log sessions that wait longer than deadlock_timeout while trying to acquire
    a lock.

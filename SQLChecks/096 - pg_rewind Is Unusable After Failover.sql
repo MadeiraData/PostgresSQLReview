@@ -1,5 +1,12 @@
 /*
     DESCRIPTION:
+        1. Turn on wal_log_hints on the primary and every standby, so pg_rewind can resync a
+           former primary after a failover instead of needing a full re-copy.
+        2. It needs a server restart, so apply it in a maintenance window. On a managed service,
+           change it in the database parameter group where the provider exposes it.
+        3. Data checksums also fix this. New clusters have them on by default from PostgreSQL 18,
+           but an upgrade keeps the old setting, so existing clusters need the pg_checksums
+           tool run on every node while the server is cleanly shut down.
 
     What This Means: Neither data checksums (data_checksums) nor write-ahead
         log hint-bit logging (wal_log_hints) is enabled on this server. Either
@@ -20,16 +27,15 @@
         enabled in advance for this safety net to exist when it's needed.
 
     Recommendations:
-        Enable data checksums (ideally via "pg_upgrade --data-checksums" at the
-        next major-version upgrade, or by scheduling an offline
-        "pg_checksums --enable" maintenance window on PostgreSQL 12+), or, if a
+        Enable data checksums (an offline "pg_checksums --enable" maintenance
+        window on PostgreSQL 12+, or logical replication into a new cluster
+        initialized with checksums; pg_upgrade cannot switch them on), or, if a
         checksums rollout is not currently feasible, enable the lighter-weight
-        wal_log_hints = on and reload the configuration. Either setting alone
-        is sufficient to keep pg_rewind usable; enabling it ahead of time, not
-        after a failover has already occurred, is what matters. Note that
-        data_checksums is fixed at initdb/pg_upgrade time and cannot be
-        changed with ALTER SYSTEM or a simple restart, while wal_log_hints
-        takes effect on the next server restart.
+        wal_log_hints = on, which takes effect after a server restart. Either
+        setting alone is sufficient to keep pg_rewind usable; enabling it ahead
+        of time, not after a failover has already occurred, is what matters.
+        Note that data_checksums cannot be changed with ALTER SYSTEM or a
+        restart, only with pg_checksums on a cleanly shut-down cluster.
 
     Scope : Cluster-level
     Category : Backup and Recovery

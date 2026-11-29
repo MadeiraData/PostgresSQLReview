@@ -1,5 +1,12 @@
 /*
     DESCRIPTION:
+        1. Confirm autovacuum is on for the server and not disabled on these tables, and check
+           whether a recent statistics reset explains the missing history.
+        2. Lower the per-table autovacuum and autoanalyze scale factors (for example 0.05 and
+           0.02), so large tables are processed after a smaller share of their rows change.
+        3. A manual vacuum and analyze outside peak hours helps meanwhile, but the finding clears
+           only after autovacuum and autoanalyze themselves have processed each table.
+
         What This Means: large tables do not show recent autovacuum or autoanalyze activity.
         Missing maintenance activity can lead to stale statistics and poor query plans.
 

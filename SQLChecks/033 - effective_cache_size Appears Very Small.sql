@@ -1,5 +1,12 @@
 
 /* DESCRIPTION:
+        1. Set effective_cache_size to about 50 to 75 percent of server RAM on a dedicated
+           server (the default is 4GB), so the planner knows how much data is likely cached
+           and chooses index scans when they help.
+        2. It is only an estimate and allocates no memory; a reload is enough, no restart.
+        3. On RDS or Aurora change it in the DB parameter group (Azure: server parameters,
+           Cloud SQL: database flags).
+
    What This Means: effective_cache_size appears to be very small. This may cause
    the PostgreSQL planner to underestimate the amount of data likely to be
    cached by PostgreSQL and the operating system.

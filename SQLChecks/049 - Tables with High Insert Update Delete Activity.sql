@@ -1,5 +1,14 @@
 
 /* DESCRIPTION:
+        1. For each listed table, check that autovacuum keeps dead rows low; if not, make
+           it run sooner on that table by lowering autovacuum_vacuum_scale_factor (for
+           example to 0.01) and raising its autovacuum_vacuum_cost_limit.
+        2. Remove indexes on these tables that are never used, since every index slows
+           down writes; confirm on the primary and every replica first, and keep primary
+           key and unique indexes.
+        3. The activity counters are cumulative, so this check stays flagged on busy
+           tables; judge success by dead rows staying low over the following days.
+
    What This Means: tables with high INSERT, UPDATE, and DELETE activity were found.
    These tables experience significant write activity and may require closer
    maintenance, indexing, autovacuum, and bloat review.

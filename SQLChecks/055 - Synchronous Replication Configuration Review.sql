@@ -1,5 +1,14 @@
 
 /* DESCRIPTION:
+        1. Decide whether a failover must never lose committed data; if asynchronous
+           replication is acceptable, record that decision, as this check flags every
+           setup without a connected synchronous standby.
+        2. If it is required, keep synchronous_commit on and list at least two standbys in
+           synchronous_standby_names with "ANY 1" (both apply with a reload); on RDS,
+           Aurora, Azure or Cloud SQL, use the service high-availability option instead.
+        3. Agree this with the application team first: each commit waits for a standby,
+           and commits stop while no listed standby is reachable.
+
    What This Means: synchronous replication configuration should be reviewed.
    synchronous_commit or synchronous_standby_names may indicate that synchronous
    replication is disabled, partially configured, or configured in a way that

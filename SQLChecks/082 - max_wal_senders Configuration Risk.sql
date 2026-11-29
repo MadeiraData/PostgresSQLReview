@@ -1,5 +1,10 @@
 /*
     DESCRIPTION:
+        1. Raise max_wal_senders with headroom for planned replicas, backups and logical
+           subscribers (the default is 10, for example 20), and remove stale replication links.
+        2. On RDS, Aurora, Azure or Cloud SQL, change it in the database parameter group. Set
+           the same or a higher value on every replica, and raise max_replication_slots with it.
+        3. A server restart is required, so apply it in a maintenance window.
 
     What This Means: max_wal_senders limits how many concurrent WAL sender
         processes the server can run at once. Every physical streaming replica,
@@ -12,8 +17,9 @@
 
     Recommendations:
         Review current WAL sender usage against max_wal_senders together with
-        max_replication_slots and max_connections (max_wal_senders is reserved
-        out of max_connections, so raising it also requires headroom there).
+        max_replication_slots. Since PostgreSQL 12 WAL senders no longer count
+        against max_connections, and standbys need a max_wal_senders value at
+        least as high as the primary's.
         Raising max_wal_senders requires a server restart, so plan the change
         during a maintenance window rather than during an incident, when a new
         standby or backup connection is most likely to be needed urgently. If
@@ -99,7 +105,7 @@ SELECT
         WHEN v_AdditionalInfo IS NULL
             THEN 'max_wal_senders has adequate spare capacity for the currently connected replication clients.'
         ELSE
-            'Raise max_wal_senders (requires a restart) with enough headroom for expected replicas, backup tools, and logical subscribers, and keep it aligned with max_replication_slots and max_connections.'
+            'Raise max_wal_senders (requires a restart) with enough headroom for expected replicas, backup tools, and logical subscribers, and keep it aligned with max_replication_slots; standbys need the same or a higher value.'
     END,
     COALESCE(v_AdditionalInfo, '{}'::jsonb),
     'Production';

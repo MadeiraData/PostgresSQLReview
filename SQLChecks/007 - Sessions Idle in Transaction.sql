@@ -1,5 +1,13 @@
 /*
     DESCRIPTION:
+        1. Fix the application code that leaves transactions open, so it commits or rolls back
+           promptly and never waits on users or remote calls inside a transaction.
+        2. Set idle_in_transaction_session_timeout to about 10 minutes (server-wide or per role)
+           so such sessions are closed automatically; a reload is enough. On RDS, Aurora, Azure
+           or Cloud SQL, change it in the database parameter group.
+        3. Agree the value with the application team first: a closed session rolls back its
+           open work.
+
         What This Means: sessions are idle while holding an open transaction.
         This can block vacuum cleanup, hold locks, and increase bloat risk.
 

@@ -1,6 +1,12 @@
 /*
     DESCRIPTION:
-        Indexing: large indexes have zero recorded scans.
+        1. Act only if the statistics cover a full business cycle and the index is also unused on
+           every read replica, since scan counts are kept per server.
+        2. Keep indexes that back a primary key, unique or exclusion constraint.
+        3. Save each index definition, then drop it concurrently so writes are not blocked;
+           recreate it from the saved definition if queries slow down.
+
+        What This Means: large indexes have zero recorded scans.
         This may indicate unused indexes, but counters must be validated before action.
 
     Recommendations:

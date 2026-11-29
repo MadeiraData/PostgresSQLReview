@@ -1,5 +1,12 @@
 
 /* DESCRIPTION:
+        1. Set log_autovacuum_min_duration to about 10 seconds, so slow autovacuum and
+           autoanalyze runs are logged; a reload is enough, no restart.
+        2. On RDS or Aurora change it in the DB parameter group (Azure: server parameters,
+           Cloud SQL: database flags).
+        3. PostgreSQL 15 and later default to 10 minutes; use 0 (log every run) only
+           briefly, as it can be noisy.
+
    What This Means: log_autovacuum_min_duration is disabled. PostgreSQL is not
    configured to log autovacuum activity.
 

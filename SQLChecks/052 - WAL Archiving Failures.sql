@@ -1,5 +1,13 @@
 
 /* DESCRIPTION:
+        1. Find the archive error in the server log and fix its cause (destination full or
+           unreachable, permissions, credentials, wrong path); act quickly, as WAL that
+           cannot be archived stays on disk and breaks point-in-time recovery.
+        2. Confirm new WAL files now archive successfully, then reset the archiver
+           statistics, since the failure count is cumulative and keeps this check flagged.
+        3. On RDS, Aurora, Azure or Cloud SQL, the provider runs archiving, so open a
+           support case with them.
+
    What This Means: WAL archiving failures were detected. PostgreSQL has
    attempted to archive completed WAL segments, but one or more archive attempts
    have failed.

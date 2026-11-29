@@ -1,5 +1,10 @@
 
 /* DESCRIPTION:
+        1. Set autovacuum_naptime back to the default of 1 minute (5 minutes at most), so
+           autovacuum checks busy tables often enough; a reload is enough, no restart.
+        2. On RDS or Aurora change it in the DB parameter group (Azure: server parameters,
+           Cloud SQL: database flags).
+
    What This Means: autovacuum_naptime may not be appropriate for the workload.
    A large autovacuum_naptime increases the time between autovacuum launcher
    cycles, potentially delaying vacuum and analyze activity.

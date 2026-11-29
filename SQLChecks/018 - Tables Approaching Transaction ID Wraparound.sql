@@ -1,5 +1,10 @@
 /*
     DESCRIPTION:
+        1. Clear what blocks freezing first: long-open transactions, forgotten prepared
+           transactions and replication slots holding an old transaction ID.
+        2. Run a manual freeze vacuum on the oldest tables first; it is I/O heavy but does not
+           block reads or writes. Do not cancel running "to prevent wraparound" autovacuums.
+        3. Make sure autovacuum is enabled on those tables so they do not fall behind again.
 
     What This Means: One or more tables have a transaction ID (XID) age above the
         1 billion threshold, meaning their oldest unfrozen XID (relfrozenxid) has

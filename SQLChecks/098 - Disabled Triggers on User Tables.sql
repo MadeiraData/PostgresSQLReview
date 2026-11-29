@@ -1,5 +1,10 @@
 /*
     DESCRIPTION:
+        1. Confirm with the owning team whether each listed trigger is meant to be off, and
+           re-enable the ones that should run. Re-enabling briefly blocks writes to the table.
+        2. Re-enabling does not catch up rows written while the trigger was off, so repair any
+           audit trail or derived data it maintains.
+        3. Document any trigger left off on purpose, so it is not mistaken for an oversight.
 
     What This Means: One or more triggers on user tables have been explicitly
         disabled (ALTER TABLE ... DISABLE TRIGGER, or the equivalent single-

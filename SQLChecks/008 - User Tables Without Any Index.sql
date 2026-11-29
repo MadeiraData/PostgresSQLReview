@@ -1,5 +1,11 @@
 /*
     DESCRIPTION:
+        1. Find how each listed table is queried (its filter and join columns) and add a primary
+           key or the indexes those queries need, so reads stop scanning the whole table.
+        2. On busy tables build indexes concurrently so writes are not blocked; it takes longer,
+           and a failed build leaves an invalid index that must be dropped.
+        3. Tables that are only ever read in full (staging or log tables) may not need an index.
+
         What This Means: user tables were found without any indexes.
         This may cause full table scans and poor performance as data grows.
 

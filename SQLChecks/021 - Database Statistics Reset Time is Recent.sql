@@ -1,6 +1,14 @@
 
 /*
     DESCRIPTION:
+        1. Confirm whether the reset was planned; if not, find the monitoring or maintenance job
+           that resets statistics and stop it. A crash, immediate shutdown or restore from backup
+           also resets them; a clean restart does not.
+        2. Make sure only administrators can reset statistics: by default only superusers can, so
+           remove the right from any other role that was granted it.
+        3. Treat activity metrics as partial for now; the finding clears by itself 24 hours after
+           the last reset.
+
         What This Means: Database statistics reset time is recent.
 
         PostgreSQL cumulative statistics in pg_stat_database can be reset manually

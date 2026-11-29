@@ -1,5 +1,11 @@
 /*
     DESCRIPTION:
+        1. End what blocks cleanup: very long or idle-in-transaction sessions, forgotten
+           prepared transactions and unused replication slots.
+        2. Run a freeze vacuum on the tables with the oldest MultiXact age in each listed
+           database, oldest first, and let any running anti-wraparound autovacuum finish.
+        3. Schedule it off-peak: freezing large tables is disk heavy, although normal reads
+           and writes continue while it runs.
 
     What This Means: One or more databases have a MultiXact ID age
         (mxid_age(datminmxid)) at or above half of

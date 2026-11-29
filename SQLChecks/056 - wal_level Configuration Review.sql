@@ -1,5 +1,14 @@
 
 /* DESCRIPTION:
+        1. Set wal_level to replica (the default), or to logical only if logical
+           replication or change data capture is needed, so WAL archiving, standbys and
+           point-in-time recovery become possible; also raise max_wal_senders above 0
+           (default 10).
+        2. On RDS, Aurora, Azure or Cloud SQL, the service manages this: turn on automated
+           backups, and the provider's logical replication setting only if needed.
+        3. Both settings need a restart, so schedule a maintenance window, then take a
+           fresh base backup.
+
    What This Means: wal_level configuration should be reviewed.
    wal_level controls how much information PostgreSQL writes to WAL for crash
    recovery, replication, logical decoding, and point-in-time recovery support.

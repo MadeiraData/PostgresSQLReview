@@ -1,5 +1,14 @@
 
 /* DESCRIPTION:
+        1. For each inactive replication slot, ask its owner (standby, logical subscriber,
+           CDC or backup tool) whether it is still needed; if its consumer is only down,
+           restart the consumer.
+        2. Drop the abandoned slots so the WAL they hold can be freed; a dropped slot
+           cannot be resumed, so its consumer must be re-synced if it ever returns.
+        3. Set max_slot_wal_keep_size (PostgreSQL 13 and later) to cap the WAL a slot can
+           hold; it applies with a reload. On RDS, Aurora, Azure or Cloud SQL, change it
+           in the database parameter group.
+
    What This Means: inactive replication slots exist. These slots are not currently
    connected to an active replication client but may still retain WAL.
 

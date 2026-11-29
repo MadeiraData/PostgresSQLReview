@@ -1,6 +1,12 @@
 
 /*
     DESCRIPTION:
+        1. Clear what blocks freezing first: long-open transactions, forgotten prepared
+           transactions and replication slots holding an old transaction ID.
+        2. In each listed database, run a freeze vacuum on the oldest tables first, or on the whole
+           database with the vacuumdb tool; it is I/O heavy but does not block reads or writes.
+        3. Do not cancel running "to prevent wraparound" autovacuums; let them finish.
+
         What This Means: One or more databases have a high transaction ID age
         and may be approaching transaction ID wraparound.
 

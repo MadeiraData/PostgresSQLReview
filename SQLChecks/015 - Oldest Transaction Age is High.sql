@@ -1,5 +1,12 @@
 /*
     DESCRIPTION:
+        1. Have the owner of the oldest open transaction commit or roll it back; end the session
+           only after agreement (its open work is rolled back). Leave autovacuum and replication
+           processes alone.
+        2. Set idle_in_transaction_session_timeout (about 10 minutes) and statement_timeout per
+           application role, so future idle or runaway transactions end automatically.
+        3. Split long batch jobs into shorter transactions; once the oldest one ends, the next
+           oldest becomes the new reading, so recheck.
 
     What This Means: The single oldest open transaction in the cluster has been
         running longer than the 1-hour threshold. This check focuses on the age of

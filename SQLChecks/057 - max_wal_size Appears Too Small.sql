@@ -1,5 +1,11 @@
 
 /* DESCRIPTION:
+        1. Raise max_wal_size to at least the default of 1 GB (2 to 8 GB is common on busy
+           servers), so checkpoints happen less often and write performance stays smooth;
+           it applies with a reload, no restart.
+        2. On RDS, Azure or Cloud SQL, change it in the database parameter group.
+        3. Check the WAL disk has room first: WAL can grow to this size and briefly beyond.
+
    What This Means: max_wal_size appears to be too small. A low max_wal_size
    can cause PostgreSQL to perform checkpoints too frequently.
 

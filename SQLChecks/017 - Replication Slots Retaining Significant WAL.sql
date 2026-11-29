@@ -1,5 +1,12 @@
 /*
     DESCRIPTION:
+        1. For each slot still needed, fix or restart its consumer (standby, subscriber or CDC
+           tool) so the slot moves forward and old WAL can be removed.
+        2. Drop slots nobody uses, after confirming with their owners; that consumer will then
+           need a full re-sync.
+        3. Set max_slot_wal_keep_size (PostgreSQL 13 and later, reload only) to a size the disk can
+           absorb, so one stuck slot cannot fill it; a slot past the limit is invalidated. On RDS,
+           Aurora, Azure or Cloud SQL, change it in the database parameter group.
 
     What This Means: One or more replication slots are holding on to a large volume
         of WAL (more than 10 GB, measured as the distance between the slot's

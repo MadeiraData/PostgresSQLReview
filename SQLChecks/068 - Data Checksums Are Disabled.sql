@@ -1,5 +1,14 @@
 /*
     DESCRIPTION:
+        1. After a verified backup, turn on data checksums with the pg_checksums tool
+           (PostgreSQL 12 and later), so storage corruption is caught when a page is read;
+           it needs a clean shutdown and rewrites every data file, so plan downtime by size.
+        2. Do the same on every standby while all nodes are stopped, or rebuild the
+           standbys from the primary afterwards; on RDS, Aurora, Azure or Cloud SQL this
+           is controlled by the provider.
+        3. pg_upgrade cannot switch checksums on (old and new must match); for little
+           downtime, move by logical replication to a new cluster, which PostgreSQL 18 and
+           later create with checksums on by default.
 
     What This Means: Data checksums (data_checksums) are a cluster-wide setting, fixed
     when the data directory is initialized, that make PostgreSQL compute and verify a
@@ -17,8 +26,9 @@
     Recommendations:
         Enable data checksums. On an existing cluster this requires an offline step:
         stop PostgreSQL and run "pg_checksums --enable -D <data_directory>"
-        (PostgreSQL 12+), or enable checksums as part of the next major-version upgrade
-        with "pg_upgrade --data-checksums" (PostgreSQL 18+), then restart. Schedule this
+        (PostgreSQL 12+), then restart. pg_upgrade cannot switch checksums on (it
+        requires matching settings), so the low-downtime alternative is logical
+        replication into a new cluster initialized with checksums. Schedule this
         during a maintenance window; the typical throughput overhead is a few percent on
         modern hardware, a low cost relative to the risk of undetected corruption. New
         clusters initialized on PostgreSQL 18+ have checksums enabled by default via
@@ -58,11 +68,11 @@ SELECT
     CASE WHEN v_AdditionalInfo IS NULL THEN false ELSE true END,
     3, -- High
     CASE WHEN v_AdditionalInfo IS NULL THEN 0 ELSE 3 END, -- High
-    CASE WHEN v_AdditionalInfo IS NULL THEN 0 ELSE 3 END, -- High (offline pg_checksums or pg_upgrade + maintenance window)
+    CASE WHEN v_AdditionalInfo IS NULL THEN 0 ELSE 3 END, -- High (offline pg_checksums or migration to a new cluster)
     CASE WHEN v_AdditionalInfo IS NULL THEN 0 ELSE 2 END, -- Medium
     CASE WHEN v_AdditionalInfo IS NULL
         THEN 'Data checksums are enabled.'
-        ELSE 'Enable data checksums (pg_checksums --enable during an offline maintenance window, or via pg_upgrade --data-checksums on PostgreSQL 18+) so PostgreSQL can detect storage-level page corruption.'
+        ELSE 'Enable data checksums (pg_checksums --enable during an offline maintenance window, or logical replication into a new cluster initialized with checksums) so PostgreSQL can detect storage-level page corruption.'
     END,
     COALESCE(v_AdditionalInfo, '{}'::jsonb),
     'Production';

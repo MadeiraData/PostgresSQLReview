@@ -1,5 +1,10 @@
 /*
     DESCRIPTION:
+        1. Confirm with the owner that no listed subscription is paused on purpose, then find
+           in the server log why each one stopped (a conflicting row or a schema change).
+        2. Fix that cause before re-enabling, or the subscription stops again on the same error.
+        3. Re-enable the subscription and confirm it catches up with the publisher. One that was
+           off for long may need a full resync if the publisher no longer kept its changes.
 
     What This Means: one or more logical replication subscriptions on this
         database are disabled (pg_subscription.subenabled = false), meaning

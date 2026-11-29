@@ -1,4 +1,11 @@
 /* DESCRIPTION:
+        1. Find the failing statements as errors in the server log and fix the application
+           errors, deadlocks and timeouts behind them.
+        2. Check whether the driver or connection pool sends a rollback after read-only work or
+           when returning a connection; those are harmless but inflate the ratio.
+        3. The counters are cumulative: compare two samples taken apart to see the current rate;
+           the finding clears once the overall ratio falls below 10 percent or after a reset.
+
    What This Means: High rollback ratio detected in this database. A significant
    percentage of transactions are being rolled back instead of committed.
 

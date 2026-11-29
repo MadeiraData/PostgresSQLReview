@@ -1,5 +1,11 @@
 /*
     DESCRIPTION:
+        1. Set password_encryption to scram-sha-256, so new and changed passwords use the modern
+           hash. On RDS, Aurora, Azure or Cloud SQL, change it in the database parameter group.
+        2. Reset the password of every role still stored as md5: changing the setting does not
+           convert existing passwords. Confirm drivers and poolers support SCRAM first.
+        3. Change md5 rules in pg_hba.conf to scram-sha-256 only after every password is reset,
+           or those roles can no longer log in.
 
     What This Means: password_encryption controls the hashing algorithm PostgreSQL
         uses whenever a role's password is set or changed (CREATE ROLE ... PASSWORD

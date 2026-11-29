@@ -1,5 +1,12 @@
 
 /* DESCRIPTION:
+        1. Set log_min_duration_statement to about 1 second, so statements slower than that
+           are logged for tuning; a reload is enough, no restart.
+        2. On RDS or Aurora change it in the DB parameter group (Azure: server parameters,
+           Cloud SQL: database flags).
+        3. Watch log volume for a day and raise the threshold if it is too noisy; logged
+           statements can contain data values, so restrict access to the logs.
+
    What This Means: slow statement logging is disabled. PostgreSQL is not
    configured to log long-running statements.
 

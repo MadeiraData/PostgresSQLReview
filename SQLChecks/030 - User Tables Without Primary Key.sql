@@ -1,5 +1,12 @@
 
 /* DESCRIPTION:
+        1. For each listed table, find columns that are unique and never null and make them
+           the primary key, so every row can be identified reliably (build the unique index
+           online first to keep the table lock short).
+        2. If no such columns exist, add a new auto-numbered (identity) column as the key.
+        3. Agree each change with the application team and use a maintenance window: adding
+           a new key column rewrites the table and blocks access to it while it runs.
+
    What This Means: user tables exist without a primary key.
 
    WHY THIS MATTERS:

@@ -1,5 +1,14 @@
 /*
     DESCRIPTION:
+        1. Ask the owning application or transaction manager whether each prepared transaction
+           should be committed or rolled back; an orphaned one never ends on its own, even after
+           a restart, and holds locks and blocks cleanup until resolved.
+        2. A DBA then commits or rolls back each one in the database it belongs to, as its owner
+           or a superuser.
+        3. If two-phase commit is not used, set max_prepared_transactions to 0 (restart needed;
+           lower it on the primary before any standby). On RDS, Aurora, Azure or Cloud SQL,
+           change it in the database parameter group.
+
         What This Means: Prepared transactions exist in the PostgreSQL cluster.
 
         Prepared transactions are created by two-phase commit using PREPARE TRANSACTION.

@@ -1,5 +1,13 @@
 
 /* DESCRIPTION:
+        1. For each listed large table, lower its own autovacuum scale factors (for example
+           about 0.01 to 0.05 for vacuum and 0.005 to 0.02 for analyze), so cleanup and
+           statistics updates start much sooner. Start with the busiest tables.
+        2. This is a per-table setting: no restart, and its lock does not block normal
+           reads and writes.
+        3. If a table already has many dead rows, run a manual vacuum and analyze on it
+           outside peak hours.
+
    What This Means: autovacuum scale factor settings may be too high for large
    tables. Large tables can require a very large number of row changes before
    autovacuum is triggered when scale-factor-based thresholds are used.

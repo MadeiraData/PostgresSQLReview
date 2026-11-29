@@ -1,5 +1,11 @@
 /*
     DESCRIPTION:
+        1. Validate each listed constraint, so PostgreSQL checks that existing rows follow it.
+           Normal reads and writes continue while it runs.
+        2. If validation fails, fix or remove the rows that break the rule (for example child
+           rows with no parent) with the data owner, then validate again.
+        3. Run it off-peak on large tables: it scans the whole table and blocks schema changes
+           on it until it finishes.
 
     What This Means: A CHECK or FOREIGN KEY constraint created with the NOT VALID
     clause (or added and then never followed by ALTER TABLE ... VALIDATE

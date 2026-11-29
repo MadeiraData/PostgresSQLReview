@@ -1,5 +1,11 @@
 
 /* DESCRIPTION:
+        1. In each group, keep the index that backs a constraint or is used most, and drop
+           the identical extra copies, so writes and vacuum do less work.
+        2. Check index usage on read replicas too (it is counted separately there), and
+           save each index definition before dropping so it can be recreated quickly.
+        3. Drop with the online (concurrent) option, outside peak hours.
+
    What This Means: duplicate index candidates exist in the database. These are
    indexes on the same table with the same indexed columns, expressions,
    predicates, access method, and uniqueness behavior.

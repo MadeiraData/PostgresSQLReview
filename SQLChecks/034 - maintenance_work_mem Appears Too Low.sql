@@ -1,5 +1,12 @@
 
 /* DESCRIPTION:
+        1. Raise maintenance_work_mem to what RAM allows, typically 256MB to 1GB (the default
+           is 64MB), so vacuum and index builds finish faster; a reload is enough.
+        2. On RDS or Aurora change it in the DB parameter group (Azure: server parameters,
+           Cloud SQL: database flags).
+        3. Each autovacuum worker can use this much memory at once, so cap them separately
+           with autovacuum_work_mem if RAM is tight.
+
    What This Means: maintenance_work_mem appears to be too low. This can make
    maintenance operations such as VACUUM, CREATE INDEX, ALTER TABLE ADD FOREIGN
    KEY, and other index-related operations slower than necessary.

@@ -1,5 +1,12 @@
 /*
     DESCRIPTION:
+        1. First end or fix long-open transactions, forgotten prepared transactions and stale
+           replication slots, since they stop vacuum from removing dead rows.
+        2. Run a manual vacuum with analyze on the listed tables outside peak hours. Avoid
+           VACUUM FULL: it locks the table against all reads and writes while it runs.
+        3. For tables that keep coming back, lower their autovacuum scale factor (for example
+           to 0.05) so autovacuum cleans them sooner.
+
         What This Means: tables have a high dead tuple ratio.
         This may indicate autovacuum is not keeping up or long transactions exist.
 

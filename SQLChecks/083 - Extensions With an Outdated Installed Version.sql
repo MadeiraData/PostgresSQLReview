@@ -1,6 +1,12 @@
 
 /*
     DESCRIPTION:
+        1. Update each listed extension to the newer version already available on the server,
+           in every database that uses it, so its bug and security fixes take effect.
+        2. Read the extension's release notes and test the update on a non-production copy
+           first, since some updates change behavior (PostGIS for example).
+        3. Do it in a quiet period: most updates are quick but briefly lock the objects they
+           change.
 
     What This Means: One or more extensions installed in this database are running an older
         version than the version currently available on this PostgreSQL server. This happens

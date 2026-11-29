@@ -1,5 +1,11 @@
 /*
     DESCRIPTION:
+        1. Lower autovacuum_vacuum_cost_delay to 2 ms (the default since PostgreSQL 12),
+           so autovacuum can clean up dead rows faster; it applies with a reload, no
+           restart.
+        2. On RDS, Aurora, Azure or Cloud SQL, change it in the database parameter group.
+        3. Autovacuum will then use more disk I/O, so check the higher value was not set on
+           purpose and watch storage latency afterwards.
 
     What This Means: autovacuum cost-based throttling may be too aggressive
         (autovacuum_vacuum_cost_delay is set above the modern default of 2 ms).

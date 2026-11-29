@@ -1,6 +1,12 @@
 
 /*
     DESCRIPTION:
+        1. Install the latest minor release for the running major version, so known security
+           fixes are applied. It is a package update and a restart, not a migration.
+        2. On RDS, Aurora, Azure or Cloud SQL, apply the minor version upgrade from the console
+           or schedule it in the maintenance window.
+        3. Read the release notes for any extra steps first, and patch replicas before the
+           primary so downtime stays at a short restart.
 
     What This Means: This PostgreSQL server is running a minor version older than the latest
         security-patched minor release for its major branch. Unlike a major-version upgrade,

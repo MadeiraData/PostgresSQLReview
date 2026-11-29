@@ -1,5 +1,13 @@
 
 /* DESCRIPTION:
+        1. Put a connection pooler (for example PgBouncer, or RDS Proxy on AWS) in front of
+           the applications, so many application sessions share fewer database connections.
+        2. Then lower max_connections to measured peak use plus headroom, 500 or less. On
+           RDS or Aurora set an explicit value in the DB parameter group (the default grows
+           with instance size); on Azure in server parameters, on Cloud SQL as a flag.
+        3. It needs a restart; change the primary first, as read replicas must not be set
+           lower than the primary.
+
    What This Means: max_connections is configured with a potentially risky value.
    A high max_connections setting can increase memory pressure because each
    backend process consumes memory, and query operations may allocate additional

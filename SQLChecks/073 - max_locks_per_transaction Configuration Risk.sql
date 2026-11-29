@@ -1,6 +1,12 @@
 
 /*
     DESCRIPTION:
+        1. Raise max_locks_per_transaction (for example from 64 or 128 to 256 or 512) until it
+           times max_connections is at least twice the number of tables, indexes and sequences,
+           so a pg_dump or migration cannot exhaust the shared lock table.
+        2. On RDS, Aurora, Azure or Cloud SQL, change it in the database parameter group. Set
+           the same or a higher value on every replica.
+        3. A server restart is required, so apply it in a maintenance window.
 
     What This Means: max_locks_per_transaction, together with max_connections
         and max_prepared_transactions, sizes a single shared hash table that

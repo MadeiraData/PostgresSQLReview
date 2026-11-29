@@ -1,5 +1,11 @@
 /*
     DESCRIPTION:
+        1. Give each listed SECURITY DEFINER function a fixed search_path that names only
+           trusted schemas, with pg_temp last, so callers cannot redirect it to their own objects.
+        2. Remove the default execute permission from PUBLIC and grant it only to the roles
+           that need the function.
+        3. Retest each function afterwards: a few rely on the caller's search_path by design
+           and would behave differently.
 
     What This Means: One or more functions or procedures in this database are
         defined SECURITY DEFINER but have no search_path attached to their

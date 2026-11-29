@@ -1,5 +1,12 @@
 
 /* DESCRIPTION:
+        1. Find the frequent queries that read each listed table in full (the
+           pg_stat_statements extension and the query plans show them).
+        2. Where such a query filters on a few rows by a column that has no index, add an
+           index, built concurrently so writes are not blocked during the build.
+        3. Leave intentional reporting or batch scans alone; they read most of the table
+           anyway, and every extra index slows down writes.
+
    What This Means: tables with high sequential scan activity were found. These
    tables are being scanned sequentially frequently, which may indicate missing
    indexes, inefficient query predicates, reporting workloads, or normal access

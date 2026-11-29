@@ -1,5 +1,11 @@
 /*
     DESCRIPTION:
+        1. Put a connection pooler such as PgBouncer in front of the busiest applications and
+           reduce their client-side pool sizes, so fewer server connections are needed.
+        2. Close sessions left idle for long periods, for example with idle_session_timeout
+           (PostgreSQL 14 and later) for specific roles, never on a pooler's own connections.
+        3. Raise max_connections only after checking memory headroom: it needs a restart, and on
+           RDS, Aurora, Azure or Cloud SQL it is changed in the database parameter group.
 
     What This Means: PostgreSQL connection usage is high (active connections are
         approaching max_connections). As usage nears the limit, the cluster risks

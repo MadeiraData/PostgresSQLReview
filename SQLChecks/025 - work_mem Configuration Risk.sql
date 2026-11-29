@@ -1,6 +1,15 @@
 
 /*
     DESCRIPTION:
+        1. Lower the server-wide work_mem to a modest default (typically 4MB to 16MB), so
+           work_mem times max_connections stays well within server memory; a reload is
+           enough, no restart.
+        2. Give larger values only to the reporting or batch logins that need them. On RDS
+           or Aurora change it in the DB parameter group (Azure: server parameters, Cloud
+           SQL: database flags).
+        3. Watch temporary file usage afterwards: a lower value can make big sorts spill
+           to disk, so tune any queries that slow down.
+
         What This Means: work_mem configuration may create memory pressure risk.
 
         work_mem controls the memory available to each sort, hash join, materialize,

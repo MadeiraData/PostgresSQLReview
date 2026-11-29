@@ -1,5 +1,10 @@
 /*
     DESCRIPTION:
+        1. Convert each listed key column, and the foreign key columns that point to it, from
+           integer (or smallint) to bigint before the sequence runs out, so inserts keep working.
+        2. On large or busy tables use an online method (add a new bigint column, fill it in
+           batches, then switch over): a direct type change rewrites and locks the whole table.
+        3. Widen the sequence itself to bigint too, and use bigint keys for all new tables.
 
     What This Means: One or more PostgreSQL sequences -- typically backing a SERIAL/BIGSERIAL/IDENTITY primary key column -- have consumed at least 75% of the maximum value their data type allows (32,767 for smallint/smallserial sequences, 2,147,483,647 for integer/serial sequences, or 9,223,372,036,854,775,807 for bigint/bigserial sequences). A non-cycling sequence that reaches its maximum value cannot generate any further value: every subsequent nextval() call raises "ERROR: nextval: reached maximum value of sequence ...", and every INSERT that relies on that sequence's default fails immediately. This is not a gradual slowdown -- it is a hard, sudden application outage on every table that uses the exhausted sequence, and it strikes without warning unless the sequence's fill level is checked proactively. This exact failure mode has caused real, documented production outages (for example the widely referenced "the night the Postgres IDs ran out" incident), almost always on a table whose primary key was originally declared int4/SERIAL and received far more inserts over its lifetime than the original schema author expected -- a very common and easy-to-make data modeling mistake, since PostgreSQL's default SERIAL type is 4 bytes, not 8. The good state is a sequence with comfortable headroom (or one already using bigint/BIGSERIAL, whose practical range is never exhausted); the bad state is a sequence within reach of its ceiling, where every additional day of normal application traffic shortens the runway to an unplanned outage.
 

@@ -1,5 +1,11 @@
 /*
     DESCRIPTION:
+        1. Set idle_session_timeout to about 1 hour, ideally only for interactive and reporting
+           users, so forgotten idle connections are closed and free their connection slot.
+        2. On RDS, Aurora, Azure or Cloud SQL, change it in the database parameter group. No
+           restart is needed.
+        3. Keep it longer than any connection pooler's own idle timeout and agree it with the
+           application team first, or applications may see unexpected disconnects.
 
     What This Means: idle_session_timeout is set to 0 (PostgreSQL's default), so
         a session that is connected but currently has no open transaction and is

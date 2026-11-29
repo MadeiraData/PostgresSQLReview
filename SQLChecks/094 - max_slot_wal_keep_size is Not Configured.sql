@@ -1,5 +1,11 @@
 /*
     DESCRIPTION:
+        1. Set max_slot_wal_keep_size to a fixed size well below the free space on the WAL disk
+           (for example 50GB on a 200GB volume), so a stalled replica cannot fill the disk.
+        2. On RDS, Aurora, Azure or Cloud SQL, change it in the database parameter group. No
+           restart is needed.
+        3. A replica or CDC feed that falls further behind than this cap loses its slot and must
+           be rebuilt, so add monitoring for replication slot lag.
 
     What This Means: max_slot_wal_keep_size caps how much WAL a replication slot
         may retain in pg_wal before PostgreSQL invalidates the slot instead of

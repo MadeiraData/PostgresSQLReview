@@ -1,5 +1,12 @@
 /*
     DESCRIPTION:
+        1. Turn on log_temp_files (for example 10MB, reload only) and use pg_stat_statements to find
+           the queries that spill to disk, then fix them with an index or a rewrite. On RDS,
+           Aurora, Azure or Cloud SQL, change it in the database parameter group.
+        2. Raise work_mem only for the roles or jobs that need it, not server-wide: it applies to
+           each sort or hash in every session, so memory use multiplies.
+        3. The counter is cumulative since the last statistics reset: record it now and confirm it
+           grows much more slowly; the finding itself clears only after a reset.
 
     What This Means: One or more databases have written a large volume of temporary
         files (more than 1 GB since the last statistics reset). PostgreSQL writes

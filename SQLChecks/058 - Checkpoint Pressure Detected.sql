@@ -1,5 +1,14 @@
 
 /* DESCRIPTION:
+        1. Raise max_wal_size (for example to double its current value), so checkpoints
+           run on schedule instead of being forced by WAL volume; check the WAL disk has
+           room first, as WAL can grow to this size and briefly beyond.
+        2. Keep checkpoint_completion_target at 0.9 to spread checkpoint writes, and turn
+           on log_checkpoints to see why each one runs; all apply with a reload. On RDS,
+           Azure or Cloud SQL, change them in the database parameter group.
+        3. The counters are cumulative, so reset the checkpoint statistics after the change
+           and judge the result after a normal workday.
+
    What This Means: checkpoint pressure was detected. PostgreSQL statistics
    show that checkpoints are occurring because WAL volume reaches max_wal_size,
    not only because checkpoint_timeout is reached.

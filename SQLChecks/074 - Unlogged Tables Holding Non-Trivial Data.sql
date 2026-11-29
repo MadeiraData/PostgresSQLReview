@@ -1,5 +1,11 @@
 /*
     DESCRIPTION:
+        1. Confirm with each owner whether the data is disposable (cache, staging or session
+           data). If it is, no change is needed.
+        2. Convert any table whose data must survive a crash or failover to a normal logged
+           table, and recreate such materialized views without the UNLOGGED option.
+        3. Do the conversion in a maintenance window: it rewrites the table and blocks all
+           access to it while it runs.
 
     What This Means: One or more UNLOGGED tables or materialized views in this
         database contain data. An UNLOGGED relation skips Write-Ahead Log (WAL)

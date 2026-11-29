@@ -1,5 +1,10 @@
 /*
     DESCRIPTION:
+        1. Agree with the application owners which roles really create objects in each
+           listed schema (such as the owner or migration account), and grant the CREATE
+           privilege on the schema to just those roles.
+        2. Then remove the CREATE privilege from PUBLIC on those schemas, so ordinary
+           users can no longer add objects there; existing reads and writes keep working.
 
     What This Means: one or more schemas grant the CREATE privilege to PUBLIC,
         meaning every authenticated role in the database can create objects

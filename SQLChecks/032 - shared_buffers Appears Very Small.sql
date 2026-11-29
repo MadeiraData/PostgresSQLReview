@@ -1,5 +1,12 @@
 
 /* DESCRIPTION:
+        1. Raise shared_buffers to about 25 percent of server RAM on a dedicated server
+           (rarely more than 40 percent), so more data is cached in PostgreSQL memory.
+        2. On RDS or Aurora change it in the DB parameter group (Azure: server parameters,
+           Cloud SQL: database flags).
+        3. It needs a restart, so test first and schedule it; a larger value usually also
+           calls for a higher max_wal_size.
+
    What This Means: shared_buffers appears to be very small. This may indicate
    that PostgreSQL has not been tuned for the server workload or available
    memory.

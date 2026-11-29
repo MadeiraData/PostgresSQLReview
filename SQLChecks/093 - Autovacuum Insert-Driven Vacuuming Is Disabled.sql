@@ -1,5 +1,10 @@
 /*
     DESCRIPTION:
+        1. Set autovacuum_vacuum_insert_threshold back to its default of 1000, so tables that
+           only receive inserts are vacuumed regularly instead of in one large forced pass.
+        2. On RDS, Aurora, Azure or Cloud SQL, change it in the database parameter group. No
+           restart is needed.
+        3. If one specific table really needs it off, turn it off for that table only.
 
     What This Means: autovacuum_vacuum_insert_threshold is set to -1, which
         turns off autovacuum's insert-driven vacuum trigger cluster-wide for

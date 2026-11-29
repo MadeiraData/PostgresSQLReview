@@ -1,5 +1,11 @@
 /*
     DESCRIPTION:
+        1. Review each long-running query with its owner: check its plan and add a missing index
+           or rewrite it; if it is waiting on a lock, deal with the blocking session instead.
+        2. Cancel a runaway query only after the owner agrees; its work is rolled back.
+        3. Set statement_timeout per application role (for example 30 minutes) to stop future
+           runaways automatically; avoid a server-wide value, which also cuts off maintenance.
+
         What This Means: active queries are running longer than the configured threshold.
         Long-running queries may consume resources and delay other workload.
 

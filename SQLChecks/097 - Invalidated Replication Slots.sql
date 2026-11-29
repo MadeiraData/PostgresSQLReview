@@ -1,5 +1,11 @@
 /*
     DESCRIPTION:
+        1. Identify the replica, CDC connector or subscriber behind each lost slot, stop it and
+           remove the slot: it can never stream again.
+        2. Rebuild that consumer: a standby from a fresh base backup, or a logical subscriber
+           with a new subscription and a full initial copy. A full copy can take hours.
+        3. Size max_slot_wal_keep_size to the slowest consumer's catch-up time and monitor slot
+           status, so the next lagging consumer is caught before its slot is lost.
 
     What This Means: One or more replication slots on this instance have
         wal_status = 'lost', meaning PostgreSQL has already removed WAL

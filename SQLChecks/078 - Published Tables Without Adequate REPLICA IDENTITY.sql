@@ -1,6 +1,12 @@
 
 /*
     DESCRIPTION:
+        1. Give each listed table a primary key, so logical replication can identify rows and
+           updates and deletes on it stop failing.
+        2. Build the key's unique index online first and then attach it as the primary key, to
+           keep the table lock short. An existing unique index on NOT NULL columns also works.
+        3. If no key is possible, set REPLICA IDENTITY FULL as a fallback: it works but makes
+           the subscriber slower to apply changes.
 
     What This Means: One or more tables are members of a logical replication
         publication that replicates UPDATE and/or DELETE operations, but the

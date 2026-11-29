@@ -1,5 +1,12 @@
 
 /* DESCRIPTION:
+        1. Turn on track_io_timing, so query and database statistics show how long disk
+           reads and writes take; a reload is enough, no restart.
+        2. On RDS or Aurora change it in the DB parameter group (Azure: server parameters,
+           Cloud SQL: database flags).
+        3. On self-managed servers, run the pg_test_timing tool on the host first: on some
+           platforms reading the clock is slow and the overhead can be significant.
+
    What This Means: track_io_timing is disabled. This prevents PostgreSQL from
    collecting block read and write timing information for query and database
    activity.

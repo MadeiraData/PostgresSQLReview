@@ -1,5 +1,13 @@
 
 /* DESCRIPTION:
+        1. Find why each listed replica is behind: not streaming, a slow network or disk,
+           a replica smaller than the primary, or long queries on the replica holding up
+           replay (allowed when max_standby_streaming_delay is set high).
+        2. Fix the cause: restore the connection, size the replica like the primary, or
+           move long reports off it, until lag stays under 100 MB and 5 minutes.
+        3. Until it has caught up, do not fail over to it or read time-critical data
+           from it.
+
    What This Means: replication lag was detected. One or more connected replicas
    appear to be behind the primary based on WAL write, flush, replay, or byte
    lag information.

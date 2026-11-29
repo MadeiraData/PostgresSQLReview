@@ -1,5 +1,12 @@
 /*
     DESCRIPTION:
+        1. Refresh planner statistics on the listed tables with a manual analyze; it is quick
+           and does not block reads or writes.
+        2. For tables that change often but are rarely auto-analyzed, lower their autoanalyze
+           scale factor (for example to 0.02) so statistics stay current.
+        3. Tables that rarely change are flagged again after 7 days; schedule a weekly analyze
+           for them if the finding must stay clear.
+
         What This Means: tables have stale or missing planner statistics.
         Stale statistics can lead to poor query plans and unstable performance.
 

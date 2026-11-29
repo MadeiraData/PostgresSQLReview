@@ -1,5 +1,12 @@
 /*
     DESCRIPTION:
+        1. Turn fsync and full_page_writes back on (both are on by default), so the
+           database survives a crash or power loss without corruption; this applies with
+           a reload, no restart. On a managed service, use the database parameter group.
+        2. On a self-managed server, after fsync is back on, flush data still held in the
+           operating system cache to disk (the sync command or a server reboot does this).
+        3. If the server crashed while either setting was off, treat the data as suspect:
+           check it for corruption, or restore from a backup taken before the crash.
 
     What This Means: a core crash-safety setting is disabled — fsync and/or
         full_page_writes is off. fsync forces WAL and data changes to be physically

@@ -1,5 +1,13 @@
 
 /* DESCRIPTION:
+        1. If autovacuum is off, turn it back on (with track_counts left on), so dead rows
+           are cleaned up and statistics stay fresh; a reload is enough.
+        2. Set autovacuum_max_workers to at least 3 (the default), more for many busy tables;
+           this needs a restart before PostgreSQL 18. Workers share one cost limit, so also
+           raise autovacuum_vacuum_cost_limit when adding many.
+        3. On RDS or Aurora change these in the DB parameter group (Azure: server
+           parameters, Cloud SQL: database flags).
+
    What This Means: autovacuum worker capacity may be too low for the workload.
    A low autovacuum_max_workers setting can limit how many tables PostgreSQL can
    vacuum or analyze concurrently.

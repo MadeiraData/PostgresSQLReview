@@ -1,5 +1,12 @@
 
 /* DESCRIPTION:
+        1. For each pair, confirm from the query plans that the queries using the narrower
+           index work as well with the wider one (same sort order, index-only scans).
+        2. Drop only a narrower index proven redundant, with the online (concurrent) option,
+           and save its definition first so it can be recreated quickly.
+        3. Watch query response times afterwards: some queries may be slower on the
+           larger index.
+
    What This Means: overlapping index candidates exist in the database. These are
    indexes where one index starts with the same leading columns as another
    index on the same table.

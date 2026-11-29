@@ -1,5 +1,12 @@
 /*
     DESCRIPTION:
+        1. Turn on log_connections and log_disconnections, so every login and session end
+           is recorded for security audits; on PostgreSQL 18 and later 'on' still works,
+           or give a list of aspects such as 'all'. Both apply to new sessions after a
+           reload.
+        2. On RDS, Aurora, Azure or Cloud SQL, change them in the database parameter group.
+        3. Log volume grows by a line or two per connection, so check log storage and
+           rotation first, especially with many short-lived connections.
 
     What This Means: connection logging is disabled (log_connections is off), so
         successful and attempted connections are not recorded. log_connections logs

@@ -1,5 +1,12 @@
 /*
     DESCRIPTION:
+        1. Resolve long-open transactions and stale replication slots first, since they stop
+           vacuum from cleaning up.
+        2. Run a manual vacuum on the listed tables outside peak hours so dead rows become reusable
+           space, and lower the autovacuum scale factor (for example to 0.02) on repeat offenders.
+        3. To give disk space back, use pg_repack online, or VACUUM FULL only in a maintenance
+           window: it locks the table against all reads and writes while it runs.
+
         What This Means: large tables show possible bloat indicators.
         This is an approximate signal based on PostgreSQL statistics, not exact bloat measurement.
 

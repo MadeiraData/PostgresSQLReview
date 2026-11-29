@@ -1,5 +1,11 @@
 /*
     DESCRIPTION:
+        1. For each listed login role that must keep working, extend or remove its password
+           expiry date (VALID UNTIL) before it passes, so applications do not suddenly fail
+           to log in.
+        2. For roles that are meant to expire, confirm the date with their owners and disable
+           their login explicitly when access should end.
+        3. Check monitoring, replication and CDC accounts too: they stop working silently.
 
     What This Means: One or more login roles have a password VALID UNTIL
         date (pg_roles.rolvaliduntil / the VALID UNTIL clause of CREATE ROLE

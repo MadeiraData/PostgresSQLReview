@@ -1,6 +1,12 @@
 
 /*
     DESCRIPTION:
+        1. Rebuild every index listed for the affected collations (an online rebuild is
+           possible), so their sort order matches the current operating system or ICU library.
+        2. If a unique index fails to rebuild because of duplicates, clean up the duplicate rows
+           with the application team and rebuild again.
+        3. Only after all rebuilds succeed, refresh the recorded collation version: doing it
+           first hides the warning without fixing anything.
 
     What This Means: One or more indexes, columns, or constraints depend on a named
         collation whose recorded version (pg_collation.collversion) no longer matches

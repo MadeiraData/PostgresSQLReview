@@ -1,5 +1,13 @@
 
 /* DESCRIPTION:
+        1. Turn on archive_mode with a tested archive command or backup tool (for example
+           pgBackRest, Barman or WAL-G), so point-in-time recovery becomes possible;
+           wal_level must be replica or logical.
+        2. On RDS, Aurora, Azure or Cloud SQL, turn on automated backups and
+           point-in-time recovery in the service instead.
+        3. archive_mode needs a restart, so schedule a maintenance window; afterwards take
+           a new base backup and test a restore.
+
    What This Means: WAL archiving is disabled. This means PostgreSQL is not
    configured to archive completed WAL segments for point-in-time recovery.
 

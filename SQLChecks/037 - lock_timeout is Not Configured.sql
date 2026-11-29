@@ -1,5 +1,12 @@
 
 /* DESCRIPTION:
+        1. Set lock_timeout for the application's database or login (for example 10
+           seconds), so sessions stop waiting forever behind another session's lock.
+        2. For schema changes and migrations, use a short lock_timeout (a few seconds) and
+           retry, so a waiting change does not hold up all other users.
+        3. Confirm first that the application retries or fails cleanly on a lock timeout
+           error; avoid a server-wide value and keep it below statement_timeout.
+
    What This Means: lock_timeout is not configured. This allows sessions to wait
    indefinitely when attempting to acquire locks held by other transactions.
 

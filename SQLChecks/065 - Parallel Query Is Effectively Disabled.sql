@@ -1,5 +1,12 @@
 /*
     DESCRIPTION:
+        1. Unless parallelism was turned off on purpose for a pure OLTP workload, set
+           max_parallel_workers_per_gather to 2 or more and max_parallel_workers to 8 (the
+           defaults, within the CPU core count), so large queries can use several cores.
+        2. If max_worker_processes is 0, raise it to 8 (default); that one needs a restart,
+           the others apply with a reload. On RDS, Aurora, Azure or Cloud SQL, change them
+           in the database parameter group.
+        3. This changes query plans server-wide, so compare key queries before and after.
 
     What This Means: parallel query is effectively disabled
         (max_parallel_workers_per_gather = 0, or max_parallel_workers = 0, or

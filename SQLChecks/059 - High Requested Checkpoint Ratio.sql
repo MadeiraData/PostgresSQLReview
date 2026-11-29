@@ -1,5 +1,12 @@
 
 /* DESCRIPTION:
+        1. Rule out a one-off bulk load, then raise max_wal_size (for example to double its
+           current value), so most checkpoints run on schedule instead of being forced by
+           WAL volume; it applies with a reload, no restart.
+        2. On RDS, Azure or Cloud SQL, change it in the database parameter group.
+        3. Check the WAL disk has room first, as WAL can grow to this size and briefly
+           beyond; the counters are cumulative, so reset them and recheck after a workday.
+
    What This Means: a high requested checkpoint ratio was detected.
    PostgreSQL statistics show that a significant portion of checkpoints were
    requested checkpoints rather than timed checkpoints.

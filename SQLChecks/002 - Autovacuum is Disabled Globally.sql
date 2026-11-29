@@ -1,5 +1,11 @@
 /*
     DESCRIPTION:
+        1. Turn autovacuum back on, together with track_counts, which it needs in order to work;
+           a configuration reload is enough, no restart.
+        2. On RDS, Aurora, Azure or Cloud SQL, change it in the database parameter group.
+        3. Expect extra disk I/O for a while as autovacuum catches up on the backlog, so make the
+           change outside peak hours.
+
         What This Means: autovacuum is disabled globally.
         This can cause bloat, stale statistics, and wraparound risk.
 

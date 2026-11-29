@@ -1,5 +1,13 @@
 
 /* DESCRIPTION:
+        1. Add an index on the foreign key columns of each listed child table, in the same
+           column order as the key, starting with the largest and busiest tables, so deletes
+           and updates on the parent table no longer scan the whole child table.
+        2. Build each index with the online (concurrent) option, outside peak hours, so the
+           table stays usable; a failed online build leaves an invalid index to drop.
+        3. For partitioned tables, build the index on each partition and then attach them
+           to the parent index.
+
    What This Means: foreign keys exist without supporting indexes on the referencing
    columns. This can slow down DELETE and UPDATE operations on the parent table
    because PostgreSQL must check referencing rows in the child table.

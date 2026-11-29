@@ -1,5 +1,11 @@
 
 /* DESCRIPTION:
+        1. Run a manual analyze on each listed table to refresh its planner statistics;
+           it reads only a sample and does not block normal reads or writes.
+        2. Make sure autovacuum and track_counts are on, and lower
+           autovacuum_analyze_scale_factor on these large tables (for example to 0.02),
+           so statistics refresh after about 2% of rows change instead of the default 10%.
+
    What This Means: large tables have not been analyzed recently. This may indicate
    stale planner statistics on important tables.
 

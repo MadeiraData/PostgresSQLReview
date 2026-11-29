@@ -1,5 +1,11 @@
 /*
     DESCRIPTION:
+        1. If the data is on SSD, NVMe or cloud block storage, lower random_page_cost to
+           about 1.1, so the planner stops over-penalizing index scans; keep the current
+           value on spinning disks. It applies with a reload, no restart.
+        2. On RDS, Aurora, Azure or Cloud SQL, change it in the database parameter group.
+        3. It changes plans for every query, so first compare key query plans in a single
+           test session or on a staging copy.
 
     What This Means: random_page_cost may not be tuned for SSD, flash, or cloud
         block storage (it is more than twice seq_page_cost). random_page_cost tells

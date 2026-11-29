@@ -1,5 +1,13 @@
 /*
     DESCRIPTION:
+        1. Plan an upgrade to a supported major version (see
+           postgresql.org/support/versioning), and meanwhile apply the latest minor release
+           of the current version.
+        2. Rehearse on a staging copy first: check that extensions are available for the
+           new version and test the application against it.
+        3. Take a full backup, then upgrade with pg_upgrade (a short outage) or logical
+           replication (near-zero downtime); on RDS, Aurora, Azure or Cloud SQL, use the
+           service's major version upgrade.
 
     What This Means: The PostgreSQL community supports every major version for exactly 5 years
     after its initial release, with no "LTS" exception. After that window, a final minor release

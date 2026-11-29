@@ -1,5 +1,9 @@
 /*
     DESCRIPTION:
+        1. Refresh each listed materialized view once, so queries against it stop failing. The
+           first refresh blocks access to the view until it finishes.
+        2. Add the refresh to the deployment step or scheduled job that keeps the view current.
+        3. Drop any view that is only an unused placeholder.
 
     What This Means: A materialized view created with CREATE MATERIALIZED VIEW
         ... WITH NO DATA (or last refreshed with REFRESH MATERIALIZED VIEW ...

@@ -1,6 +1,13 @@
 
 /*
     DESCRIPTION:
+        1. Add pg_stat_statements to shared_preload_libraries, keeping the libraries already listed,
+           and restart PostgreSQL in a maintenance window (a typo stops the server from starting).
+        2. Then create the pg_stat_statements extension in each database that needs it (public
+           schema), so per-query workload statistics become available.
+        3. On RDS, Aurora, Azure or Cloud SQL the library is usually loaded already; if not, add it
+           in a custom database parameter group (server parameters on Azure, flags on Cloud SQL)
+           and reboot.
 
     What This Means: pg_stat_statements is missing or not fully enabled.
         Without it, workload-level query analysis is limited.

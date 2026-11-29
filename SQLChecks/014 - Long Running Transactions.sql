@@ -1,5 +1,11 @@
 /*
     DESCRIPTION:
+        1. Have the owner of each transaction open over 30 minutes commit or roll it back; end a
+           stuck client session only after agreement (its open work is rolled back). Leave
+           autovacuum and replication processes alone.
+        2. Set idle_in_transaction_session_timeout (about 10 minutes) and statement_timeout per
+           application role, so idle or runaway transactions are ended automatically.
+        3. Split long batch jobs into shorter transactions so vacuum can keep cleaning up.
 
     What This Means: One or more transactions have been open for a long time
         (over the 30-minute threshold). A transaction that stays open — whether

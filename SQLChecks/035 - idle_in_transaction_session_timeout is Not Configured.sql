@@ -1,5 +1,12 @@
 
 /* DESCRIPTION:
+        1. Set idle_in_transaction_session_timeout to about 10 minutes, so sessions that
+           leave a transaction open and idle are closed automatically.
+        2. On RDS or Aurora change it in the DB parameter group (Azure: server parameters,
+           Cloud SQL: database flags); a reload is enough, no restart.
+        3. Agree the value with the application team first: a closed session rolls back
+           its open work.
+
    What This Means: idle_in_transaction_session_timeout is not configured. This
    allows sessions that are idle while holding an open transaction to remain
    open indefinitely.

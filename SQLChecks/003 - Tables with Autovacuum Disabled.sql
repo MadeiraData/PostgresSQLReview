@@ -1,5 +1,11 @@
 /*
     DESCRIPTION:
+        1. Re-enable autovacuum on each listed table by removing its autovacuum_enabled = false
+           table option (or toast.autovacuum_enabled, if that is the option shown).
+        2. Then run a manual vacuum and analyze on those tables outside peak hours, to clear the
+           backlog of dead rows and stale statistics.
+        3. Keep it disabled only where a documented manual vacuum schedule covers the table.
+
         What This Means: one or more user tables have autovacuum disabled.
         This can cause dead tuple accumulation, bloat, and stale statistics.
 

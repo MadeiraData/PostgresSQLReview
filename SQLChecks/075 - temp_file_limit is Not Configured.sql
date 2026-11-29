@@ -1,5 +1,11 @@
 /*
     DESCRIPTION:
+        1. Set temp_file_limit to a fixed size, for example 20GB or about a quarter of the free
+           disk space, so one runaway query cannot fill the disk.
+        2. On RDS, Aurora, Azure or Cloud SQL, change it in the database parameter group. No
+           restart is needed.
+        3. Check recent temporary file usage first: a query over the limit is cancelled, so give
+           known reporting or ETL roles a higher limit of their own.
 
     What This Means: temp_file_limit is not configured. This GUC caps the total
         disk space a single PostgreSQL process (one session, one query) may

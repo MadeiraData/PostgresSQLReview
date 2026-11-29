@@ -1,5 +1,12 @@
 /*
     DESCRIPTION:
+        1. Find the queries and tables that read the most data from disk, then add the
+           missing indexes or rewrite large full-table scans, so more reads come from memory.
+        2. If the busy data still does not fit in memory, plan more RAM or a careful
+           increase of shared_buffers (it needs a restart, so test first).
+        3. The figures add up since the last statistics reset, so re-measure over a fresh
+           period to confirm the miss ratio is falling.
+
         What This Means: High cache miss ratio detected in one or more databases.
 
         PostgreSQL reports block reads from disk and block hits from shared buffers

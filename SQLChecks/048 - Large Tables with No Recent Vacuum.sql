@@ -1,5 +1,13 @@
 
 /* DESCRIPTION:
+        1. Run a manual vacuum on each listed table outside peak hours, to clean up dead
+           rows; a plain vacuum does not block normal reads or writes.
+        2. Make sure autovacuum is on, and lower autovacuum_vacuum_scale_factor on these
+           large tables (for example to 0.02), so autovacuum runs after about 2% of rows
+           change instead of the default 20%.
+        3. Do not use VACUUM FULL here: it rewrites the table and locks it for the whole
+           run.
+
    What This Means: large tables have not been vacuumed recently. This may indicate
    that dead tuples are not being cleaned up regularly on important tables.
 

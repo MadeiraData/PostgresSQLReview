@@ -1,5 +1,13 @@
 
 /* DESCRIPTION:
+        1. Confirm no index build is still running, then rebuild each invalid index that is
+           still needed with an online (concurrent) reindex (PostgreSQL 12 and later), so
+           queries can use it again.
+        2. Drop invalid indexes that are not needed, including leftovers whose names end in
+           _ccnew or _ccold from a failed online rebuild, to save space and write effort.
+        3. Find out why the build failed first (for example duplicate values in a unique
+           index), or the rebuild will fail again.
+
    What This Means: invalid indexes exist in the database. Invalid indexes may be
    left behind by failed CREATE INDEX CONCURRENTLY, REINDEX CONCURRENTLY, or
    interrupted index maintenance operations.

@@ -1,5 +1,12 @@
 
 /* DESCRIPTION:
+        1. Turn on log_checkpoints, so each checkpoint and its write timings are logged;
+           a reload is enough, no restart. It is on by default from PostgreSQL 15.
+        2. On RDS or Aurora change it in the DB parameter group (Azure: server parameters,
+           Cloud SQL: database flags).
+        3. If the log then shows checkpoints occurring too frequently, consider raising
+           max_wal_size.
+
    What This Means: log_checkpoints is disabled. PostgreSQL is not configured to
    log checkpoint activity.
 
