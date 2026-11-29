@@ -16,6 +16,10 @@
    versions, increase table and index bloat, and contribute to transaction ID
    wraparound risk. They can also block DDL and other application activity.
 
+   Business Impact: If an application session stalls halfway through its work, nothing
+       ends it, so it can block other users, cause the application to hang, and
+       gradually slow the database until someone steps in by hand.
+
    Recommendations:
    Configure idle_in_transaction_session_timeout to a reasonable value based on
    application behavior. Common starting values are several minutes for OLTP

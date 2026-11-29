@@ -19,6 +19,10 @@
         locks, and a held-back cluster-wide oldest transaction ID that increases
         transaction ID (XID) wraparound risk.
 
+    Business Impact: A piece of work open for over an hour holds back routine cleanup across
+        the database, which can slow the application and waste disk space and, if ignored
+        for long, can put the database at risk of an outage.
+
     Recommendations:
         Investigate the oldest open transaction identified here and determine
         whether it is stuck, idle-in-transaction, or a legitimately long workload.

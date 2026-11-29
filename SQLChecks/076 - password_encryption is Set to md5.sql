@@ -29,6 +29,10 @@
         md5-hashed, because a scram-sha-256 pg_hba entry cannot authenticate an
         md5 verifier.
 
+    Business Impact: New and changed passwords are stored with an outdated, weak method.
+        If a backup or copy of the database leaks, attackers can recover passwords more
+        easily, raising the risk of a breach and of failed security audits.
+
     Recommendations:
         Set password_encryption = 'scram-sha-256' (ALTER SYSTEM SET
         password_encryption = 'scram-sha-256'; SELECT pg_reload_conf();, or the

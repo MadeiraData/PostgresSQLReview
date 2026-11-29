@@ -23,6 +23,10 @@
     obviously wrong results -- by which point clean backups of the healthy data may no
     longer exist.
 
+    Business Impact: If faulty storage hardware silently damages data, the database
+        cannot detect it, so bad data can spread into backups for months and the
+        business may find it has no clean copy to restore.
+
     Recommendations:
         Enable data checksums. On an existing cluster this requires an offline step:
         stop PostgreSQL and run "pg_checksums --enable -D <data_directory>"

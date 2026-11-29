@@ -16,6 +16,10 @@
         make performance, activity, temporary file usage, transaction, block I/O,
         and cache hit ratio metrics incomplete or misleading.
 
+    Business Impact: Activity figures were reset in the last day, so the health and
+        performance numbers in this review cover only a short period and may hide real
+        problems; an unexpected reset may also point to an unknown process.
+
     Recommendations:
         Confirm whether the statistics reset was expected.
         If the reset was planned, treat current cumulative statistics as partial

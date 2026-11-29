@@ -26,6 +26,10 @@
         is created and its consumer later stops making progress, with no warning
         in between.
 
+    Business Impact: If a connected copy of the data or data feed stops working, the
+        server may keep saving changes for it until the disk fills, which can stop the
+        application from saving any data and cause a full outage.
+
     Recommendations:
         Set max_slot_wal_keep_size to a finite value sized to the amount of WAL
         the environment can safely retain on the volume backing pg_wal (for

@@ -18,6 +18,10 @@
    the desired recovery point, and the server may accumulate WAL files until
    disk space is exhausted.
 
+   Business Impact: Backups are missing some recent changes, so a restore after an
+       incident may lose data. If left unresolved, the disk can fill up and stop the
+       database, taking the application offline.
+
    Recommendations:
    Review pg_stat_archiver, PostgreSQL logs, archive_command or archive library
    configuration, archive destination availability, permissions, storage

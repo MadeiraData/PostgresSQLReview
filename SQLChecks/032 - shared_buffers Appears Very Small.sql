@@ -16,6 +16,10 @@
    index pages. If it is too small, PostgreSQL may rely more heavily on the
    operating system cache and perform more physical I/O than necessary.
 
+   Business Impact: The database is set up to use only a small part of the server's
+       memory, so the business pays for hardware it does not fully use and the
+       application may respond more slowly than it could.
+
    Recommendations:
    Review shared_buffers together with total server RAM, workload type,
    effective_cache_size, checkpoint behavior, and operating system memory usage.

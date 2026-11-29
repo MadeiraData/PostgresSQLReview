@@ -21,6 +21,10 @@
    If synchronous replication is expected but not configured correctly, recovery
    point objectives may not be met.
 
+   Business Impact: If the main server fails, the very latest saved changes, such as
+       just-placed orders, may not yet exist on the backup server and could be lost.
+       Whether that risk is acceptable is a business decision.
+
    Recommendations:
    Review synchronous_commit, synchronous_standby_names, connected standby
    servers, sync_state in pg_stat_replication, and business RPO/RTO

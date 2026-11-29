@@ -29,6 +29,10 @@
         with a password and is not watched as closely as the primary
         application account.
 
+    Business Impact: Some database accounts have passwords that have expired or will
+        expire within days. When that happens, the application or an automated process
+        using the account suddenly cannot connect, causing an unexpected outage.
+
     Recommendations:
         For any role that should keep working, extend or clear its expiry
         with ALTER ROLE <role> VALID UNTIL 'infinity' (or a specific future

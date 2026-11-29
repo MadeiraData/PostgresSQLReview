@@ -25,6 +25,10 @@
         grow unchecked. Setting autovacuum_vacuum_insert_threshold to -1
         disables the fix and reopens exactly this gap.
 
+    Business Impact: Routine upkeep is switched off for tables that only grow, such as
+        logs and history. They can slowly use more disk and slow down, and later need a
+        large, unplanned clean-up that can slow the application.
+
     Recommendations:
         Set autovacuum_vacuum_insert_threshold back to a positive value (the
         PostgreSQL 13+ default is 1000) unless a specific table's insert

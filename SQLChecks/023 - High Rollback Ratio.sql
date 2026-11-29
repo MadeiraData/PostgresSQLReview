@@ -15,6 +15,10 @@
    behavior, or inefficient transaction handling. Beyond correctness concerns,
    frequent rollbacks waste work already performed and add unnecessary load.
 
+   Business Impact: More than one in ten pieces of work is being cancelled instead of
+       completed, which can mean failed customer actions and wasted server capacity; some
+       of it may be harmless application behavior that only needs confirming.
+
    Recommendations:
    Review application logs and PostgreSQL logs for transaction errors.
    Investigate deadlocks, lock timeouts, statement timeouts, constraint

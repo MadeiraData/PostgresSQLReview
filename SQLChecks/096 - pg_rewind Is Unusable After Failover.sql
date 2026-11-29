@@ -26,6 +26,10 @@
         retroactively fix the branch that already diverged; both must be
         enabled in advance for this safety net to exist when it's needed.
 
+    Business Impact: After a switch to the backup server, rebuilding the old server as a
+        new backup can take hours instead of minutes. During that time the business runs
+        with no standby, so a second failure could mean a longer outage.
+
     Recommendations:
         Enable data checksums (an offline "pg_checksums --enable" maintenance
         window on PostgreSQL 12+, or logical replication into a new cluster

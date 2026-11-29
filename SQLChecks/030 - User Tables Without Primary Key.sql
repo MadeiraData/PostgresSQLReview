@@ -15,6 +15,10 @@
    and foreign key relationships. Primary keys also provide a clear row identity
    for operational and maintenance tasks.
 
+   Business Impact: Some business records have no guaranteed unique identity, so
+       duplicate or mixed-up records can creep in, data clean-up and fixes become
+       harder, and future system changes or migrations may take longer.
+
    Recommendations:
    Review each table and define an appropriate primary key. If a natural key is
    not available, consider adding a surrogate key such as bigint identity or UUID,

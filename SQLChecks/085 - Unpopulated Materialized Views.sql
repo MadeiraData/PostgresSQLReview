@@ -24,6 +24,10 @@
         materialized view, and it keeps failing indefinitely until someone
         runs REFRESH MATERIALIZED VIEW by hand.
 
+    Business Impact: Some prepared summary data was never filled in, so any report or
+        application screen that reads it fails with an error every time until someone
+        fixes it by hand.
+
     Recommendations:
         For each flagged materialized view, run REFRESH MATERIALIZED VIEW
         <schema>.<view>; to populate it before anything depends on it. Use

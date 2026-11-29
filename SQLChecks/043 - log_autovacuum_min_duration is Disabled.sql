@@ -16,6 +16,10 @@
    prevention activity, and maintenance pressure. Without it, it is harder to
    troubleshoot table bloat, stale statistics, and autovacuum performance issues.
 
+   Business Impact: The database keeps no record of its automatic clean-up work, so if
+       that work falls behind and the application gradually slows down, the team is
+       slower to spot the problem and diagnose it.
+
    Recommendations:
    Configure log_autovacuum_min_duration to an appropriate threshold. A common
    starting value is several seconds, such as 5000 ms or 10000 ms, to capture

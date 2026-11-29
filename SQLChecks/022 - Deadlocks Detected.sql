@@ -15,6 +15,10 @@
         can indicate problematic transaction ordering, long-held locks, missing
         indexes, or application concurrency issues.
 
+    Business Impact: Conflicting work in the application has forced the database to cancel
+        some actions, so users may see failed saves or orders, and the work is lost unless
+        the application retries it.
+
     Recommendations:
         Review PostgreSQL logs around the deadlock times for the full deadlock
         details and involved SQL statements.

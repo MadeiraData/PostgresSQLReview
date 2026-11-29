@@ -17,6 +17,10 @@
    transaction ID wraparound risk. If large tables are not vacuumed regularly,
    performance and storage usage may degrade over time.
 
+   Business Impact: Over time these large tables can take up more disk space and
+       get slower to use, raising storage costs and slowing the application; if left
+       unattended for a long time, it can put the database's availability at risk.
+
    Recommendations:
    Review large tables with no recent vacuum activity. Confirm that autovacuum
    is enabled and keeping up with table churn. Consider running VACUUM manually

@@ -30,6 +30,10 @@
         every query against it returning fine, because the data it holds
         simply never had the trigger's logic applied in the first place.
 
+    Business Impact: Some automatic business rules, such as audit trails or calculated
+        values, are switched off. Data saved since then may be incomplete or wrong,
+        which can mislead reports and leave gaps in audit records.
+
     Recommendations:
         For each flagged trigger, confirm with the owning application team
         whether it was disabled intentionally (for example, to speed up a

@@ -15,6 +15,10 @@
         old XIDs can eventually approach wraparound, which may force
         emergency maintenance and can ultimately prevent writes.
 
+    Business Impact: One or more databases are moving toward a hard internal limit; if it is
+        reached, they stop accepting any changes until emergency maintenance completes,
+        which can mean a long outage for the business.
+
     Recommendations:
         Identify tables with high relfrozenxid age in the affected databases.
         Ensure autovacuum is functioning correctly and not being blocked by

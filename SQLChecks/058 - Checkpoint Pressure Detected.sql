@@ -19,6 +19,10 @@
    indicates that max_wal_size is too small for the WAL generation rate, or that
    checkpoint tuning and storage performance should be reviewed.
 
+   Business Impact: Heavy writing is forcing the database to run internal housekeeping
+       more often than planned, which can cause periodic slowdowns for customers and
+       reduce how much work the server can handle at busy times.
+
    Recommendations:
    Review checkpoint activity (pg_stat_bgwriter on PostgreSQL 16 and earlier,
    pg_stat_checkpointer on PostgreSQL 17 and later) together with max_wal_size,

@@ -15,6 +15,10 @@
         planner toward sequential scans instead of index scans, producing slower
         plans.
 
+    Business Impact: On modern storage the database may choose slower ways to answer
+        requests, so some pages and reports can run slower than necessary and use more
+        server capacity than needed.
+
     Recommendations:
         Confirm the underlying storage type first. For SSD/flash/cloud storage a
         value close to seq_page_cost (commonly ~1.1) is frequently recommended so

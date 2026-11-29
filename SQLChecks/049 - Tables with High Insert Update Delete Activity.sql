@@ -19,6 +19,10 @@
    to table or index bloat. These tables are often the most important candidates
    for autovacuum tuning, index review, and performance monitoring.
 
+   Business Impact: These are the busiest tables in the database. Without closer
+       upkeep they can gradually slow down and use more storage, so the application
+       may get slower as business volume grows.
+
    Recommendations:
    Review high-activity tables together with dead tuple counts, autovacuum
    history, table size, index count, query patterns, and application workload.

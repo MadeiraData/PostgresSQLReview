@@ -26,6 +26,10 @@
     state is easy to forget entirely once the deployment or migration that
     created it is over.
 
+    Business Impact: Some data quality rules were never checked against older records,
+        so existing data may break them. Reports and application features can then
+        show wrong or inconsistent results without anyone noticing.
+
     Recommendations:
         For each flagged constraint, run "ALTER TABLE <table> VALIDATE CONSTRAINT
         <name>;". This scans existing rows and marks the constraint valid, but

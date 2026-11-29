@@ -12,6 +12,10 @@
         rejecting new connections with "FATAL: too many connections", including
         the connections reserved for superuser/administrative tasks.
 
+    Business Impact: The database is close to its limit on simultaneous users; if the limit
+        is reached, new users and application requests are refused, which customers
+        experience as an outage.
+
     Recommendations:
         Review application connection behavior, idle-in-transaction sessions, and
         long-lived idle connections. Introduce or tune a connection pooler

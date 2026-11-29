@@ -9,6 +9,10 @@
         What This Means: active queries are running longer than the configured threshold.
         Long-running queries may consume resources and delay other workload.
 
+    Business Impact: Requests running for over half an hour tie up server capacity and can
+        delay other work, so customers and reports may see slow responses; some may be
+        stuck jobs that never finish usefully.
+
     Recommendations:
         Review query purpose, execution plan, wait events, and application behavior.
         Do not terminate sessions automatically without business validation.

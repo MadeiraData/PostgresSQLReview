@@ -19,6 +19,10 @@
    delay statistics refreshes, and contribute to poor query plans or wraparound
    pressure.
 
+   Business Impact: The largest tables of business data are cleaned up and
+       re-assessed too rarely, so they can waste storage and the screens and reports
+       that rely on them may become noticeably slower over time.
+
    Recommendations:
    Review large tables and consider table-level autovacuum settings using lower
    scale factors and/or fixed thresholds. Prioritize frequently updated large

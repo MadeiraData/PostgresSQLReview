@@ -22,6 +22,10 @@
         or relied on for failover, it can be missing an unknown and growing
         amount of data with nothing in its own state to flag that gap.
 
+    Business Impact: A data copy fed from another database has stopped receiving updates
+        without any alert. Reports or systems that rely on it may show outdated data,
+        and data may be missing if it is ever used for a switchover.
+
     Recommendations:
         Check the PostgreSQL server log around the time the subscription
         stopped for the apply worker error that caused it (constraint

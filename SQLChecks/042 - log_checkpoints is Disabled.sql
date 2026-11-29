@@ -16,6 +16,10 @@
    performance issues related to checkpoint tuning, WAL volume, storage latency,
    or sudden bursts of disk writes.
 
+   Business Impact: The database does not record its regular background save activity,
+       so when the application has short periodic slowdowns the team is slower to find
+       the cause and fix it.
+
    Recommendations:
    Enable log_checkpoints to improve visibility into checkpoint behavior.
    Review checkpoint_timeout, max_wal_size, checkpoint_completion_target, and

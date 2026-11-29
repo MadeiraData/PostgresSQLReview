@@ -19,6 +19,10 @@
         Note that temp_bytes in pg_stat_database is cumulative since stats_reset,
         so a high value can reflect long uptime rather than a current spike.
 
+    Business Impact: Some requests are too large to handle in memory and spill to disk,
+        making the related pages and reports slower and adding storage load; the total may
+        build up over a long period, so the current impact may be smaller.
+
     Recommendations:
         Enable log_temp_files (e.g. a low threshold in KB) to capture which queries
         are spilling and how large the temporary files are, then use

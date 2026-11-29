@@ -15,6 +15,10 @@
    logging, it can be difficult to identify queries that generate excessive
    temporary I/O and negatively impact performance.
 
+   Business Impact: The team has no record of heavy requests that overflow onto
+       slower storage, so the cause of slow reports and pages is harder to find and
+       performance problems may last longer.
+
    Recommendations:
    Consider configuring log_temp_files to capture temporary file activity.
    A common starting value is 0 (log all temporary files) or a threshold such

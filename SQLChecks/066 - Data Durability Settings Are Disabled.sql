@@ -18,6 +18,10 @@
         unrecoverable or SILENT data corruption. This is one of the highest-severity
         things to catch on a customer's instance.
 
+    Business Impact: A power failure or server crash can corrupt the database, possibly
+        without anyone noticing, which can mean lost or wrong business data and a long
+        outage while it is restored from backup.
+
     Recommendations:
         Unless this is a throwaway/bulk-load instance whose data can be fully
         recreated, set fsync = on and full_page_writes = on and reload. These are

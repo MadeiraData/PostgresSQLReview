@@ -15,6 +15,10 @@
    a small max_wal_size may prevent PostgreSQL from spreading checkpoint writes
    smoothly over time.
 
+   Business Impact: The database may run heavy internal housekeeping too often under
+       load, which can cause bursts of slowness for customers and reduce how much work
+       the server can handle at busy times.
+
    Recommendations:
    Review max_wal_size together with checkpoint frequency, checkpoint_timeout,
    checkpoint_completion_target, WAL generation rate, storage performance, and

@@ -17,6 +17,10 @@
     check flags a cluster that is either already past its major version's end-of-life date, or
     within 180 days of reaching it.
 
+    Business Impact: The database version is at or near the end of its support, so newly
+        found security flaws will not be fixed, raising the risk of a breach and of
+        failed security or compliance audits.
+
     Recommendations:
         Plan and execute a major-version upgrade before (or as soon as possible after) the
         end-of-life date: test the target version thoroughly in a staging environment first,

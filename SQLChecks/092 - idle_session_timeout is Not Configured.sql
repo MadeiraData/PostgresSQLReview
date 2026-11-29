@@ -28,6 +28,10 @@
         connection slots -- which then rejects every new connection attempt
         cluster-wide, including from clients that never leaked anything.
 
+    Business Impact: Forgotten, unused connections are never closed. Over time they can
+        pile up and use all available connections, at which point the application may
+        be unable to connect and customers see errors.
+
     Recommendations:
         Configure idle_session_timeout to a value that reflects how long a
         genuinely idle application connection should be allowed to sit before

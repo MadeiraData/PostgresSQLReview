@@ -17,6 +17,10 @@
    available, and recovery options after data corruption, accidental changes, or
    operational mistakes may be reduced.
 
+   Business Impact: If the server fails or data is deleted by mistake, the business
+       can only restore to the last full backup, so hours of orders and customer
+       changes may be lost for good.
+
    Recommendations:
    Enable archive_mode and configure a reliable archive_command or archive
    library according to the backup architecture. Validate that archived WAL files

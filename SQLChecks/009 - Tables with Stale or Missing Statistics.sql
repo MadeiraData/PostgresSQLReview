@@ -10,6 +10,10 @@
         What This Means: tables have stale or missing planner statistics.
         Stale statistics can lead to poor query plans and unstable performance.
 
+    Business Impact: Out-of-date information about these tables can lead the database to
+        handle requests inefficiently, so pages and reports may become slow or unpredictable
+        even when nothing in the application has changed.
+
     Recommendations:
         Review autovacuum/analyze behavior and recent table changes.
         Run ANALYZE where appropriate and tune autovacuum if this repeats.

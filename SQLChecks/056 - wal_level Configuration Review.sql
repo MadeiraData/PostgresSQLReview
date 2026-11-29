@@ -20,6 +20,10 @@
    increase WAL volume, so the setting should match the actual business and
    platform requirements.
 
+   Business Impact: The database may not be able to support backup copies, data feeds
+       or restoring to a chosen point in time, which limits recovery options after an
+       incident and can increase the amount of data lost.
+
    Recommendations:
    Review wal_level together with replication usage, logical decoding or CDC
    requirements, backup tooling, archive_mode, max_wal_senders, and replication

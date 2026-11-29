@@ -14,6 +14,10 @@
         (e.g. ALTER TABLE requiring AccessExclusiveLock) can cascade into a chain
         that stalls many otherwise-fast queries and causes application timeouts.
 
+    Business Impact: Some requests are stuck waiting for others to finish, so customers may
+        see frozen screens, timeouts or failed actions, and a single stuck task can quickly
+        hold up many users at once.
+
     Recommendations:
         Identify the root blocker at the head of the chain (the session others are
         ultimately waiting on) and decide on corrective action based on the

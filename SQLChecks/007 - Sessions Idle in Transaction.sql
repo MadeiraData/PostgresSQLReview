@@ -11,6 +11,10 @@
         What This Means: sessions are idle while holding an open transaction.
         This can block vacuum cleanup, hold locks, and increase bloat risk.
 
+    Business Impact: Application sessions are holding work open without finishing it, which
+        can block other users' changes and routine cleanup, leading to stuck screens,
+        failed updates and a database that slowly grows and slows down.
+
     Recommendations:
         Review the application/session behavior and close transactions promptly.
         Consider idle_in_transaction_session_timeout after validating application impact.

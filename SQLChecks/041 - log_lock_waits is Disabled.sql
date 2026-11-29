@@ -16,6 +16,10 @@
    to identify blocking patterns, problematic transactions, migration issues,
    and queries that hold locks for too long.
 
+   Business Impact: When users are stuck waiting on each other's work, nothing is
+       recorded, so the team struggles to find the cause of freezes and hangs and
+       the same incidents may keep coming back.
+
    Recommendations:
    Enable log_lock_waits to improve visibility into lock contention. Review
    deadlock_timeout as well, because it controls how long PostgreSQL waits

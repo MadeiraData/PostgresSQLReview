@@ -23,6 +23,10 @@
         major version's end-of-life date: a fully supported, non-EOL major branch can still be
         running a minor release with these exact vulnerabilities unpatched.
 
+    Business Impact: The database is missing publicly known security fixes, some of
+        which let an attacker take full control of the server. This raises the risk of
+        a data breach and of failed security and compliance audits.
+
     Recommendations:
         Apply the latest minor release for the running major branch as soon as possible.
         Minor updates require only a binary swap and a restart (a few seconds of downtime on a

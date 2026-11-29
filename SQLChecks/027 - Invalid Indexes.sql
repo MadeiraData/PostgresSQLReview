@@ -17,6 +17,9 @@
    execution, but they can still consume disk space and create operational
    confusion. They may also indicate a failed or incomplete maintenance task.
 
+   Business Impact: A past maintenance task failed and left broken leftovers behind, so
+       some screens and reports may run slower than intended while storage is wasted.
+
    Recommendations:
    Review each invalid index. If the index is still required, rebuild it using
    REINDEX INDEX CONCURRENTLY or recreate it. If it is not required, drop it.

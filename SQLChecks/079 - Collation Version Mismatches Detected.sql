@@ -24,6 +24,10 @@
         library changes, this can go unnoticed for months until a query returns wrong
         results or a duplicate value that should have been rejected appears.
 
+    Business Impact: A server software update changed how text is sorted. Searches and
+        reports may silently miss or return wrong records, and duplicate entries that
+        should be blocked may slip in, harming data the business relies on.
+
     Recommendations:
         For each affected object listed in AdditionalInfo, rebuild it so its on-disk
         order matches the collation's current rules: REINDEX INDEX CONCURRENTLY (or

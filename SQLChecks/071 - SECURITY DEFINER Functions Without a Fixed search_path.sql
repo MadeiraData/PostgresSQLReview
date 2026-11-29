@@ -36,6 +36,10 @@
         good state is one that pins its own search_path so its body always
         resolves to the objects its author intended, no matter who calls it.
 
+    Business Impact: A user with limited access may be able to trick the database into
+        granting them far wider powers, which could let them read or change sensitive
+        data and create a security breach and audit exposure.
+
     Recommendations:
         For each routine listed below, attach an explicit search_path to its
         definition: ALTER FUNCTION <schema>.<name>(<args>) SET search_path =

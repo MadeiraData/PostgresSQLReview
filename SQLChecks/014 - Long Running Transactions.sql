@@ -18,6 +18,10 @@
         (XID) wraparound, which can eventually force PostgreSQL to stop accepting
         new write commands.
 
+    Business Impact: Work left open for over 30 minutes can block other users' changes and
+        stops routine cleanup, so the database slows down and grows; left long enough, it
+        can lead to an outage.
+
     Recommendations:
         Identify the offending sessions and determine whether they are stuck,
         idle-in-transaction, or legitimately long-running. Work with application

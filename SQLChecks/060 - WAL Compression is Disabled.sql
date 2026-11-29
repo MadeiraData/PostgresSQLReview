@@ -16,6 +16,10 @@
    workloads can produce more WAL traffic, increase disk usage, increase
    replication bandwidth, and increase WAL archiving volume.
 
+   Business Impact: On busy systems the database may write and send more data than
+       needed, which can raise storage, backup and network costs and make backup
+       copies of the database slower to keep up.
+
    Recommendations:
    Review wal_compression together with WAL generation rate, CPU capacity,
    replication bandwidth, archive storage usage, and checkpoint behavior.

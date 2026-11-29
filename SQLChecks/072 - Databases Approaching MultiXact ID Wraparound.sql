@@ -40,6 +40,10 @@
         from that point shortens the runway to a hard, cluster-wide write
         outage.
 
+    Business Impact: Required background housekeeping is falling behind. If it is not
+        caught up, the database will eventually stop accepting changes, so orders and
+        updates fail until a long emergency repair is finished.
+
     Recommendations:
         Identify the tables holding the oldest MultiXacts in the affected
         databases with

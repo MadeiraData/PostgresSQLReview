@@ -21,6 +21,10 @@
         database, WAL can also accumulate simply because the slot never receives
         changes to advance past.
 
+    Business Impact: Data kept for a database copy or data feed that is not keeping up is
+        building up on the server's disk; if the disk fills, the database stops and the
+        application goes down.
+
     Recommendations:
         Identify the consumer behind each slot and whether it is active
         (the "active" flag) and making progress. For a lagging but needed consumer,

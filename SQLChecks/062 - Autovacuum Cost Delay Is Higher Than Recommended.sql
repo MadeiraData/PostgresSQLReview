@@ -15,6 +15,10 @@
         than autovacuum can clean them up, degrading performance and raising
         wraparound risk.
 
+    Business Impact: The database's routine background cleanup is held back, so on
+        busy systems tables can gradually grow and slow down, hurting application
+        speed and, if left for a long time, the database's stability.
+
     Recommendations:
         Review whether the elevated autovacuum_vacuum_cost_delay is intentional.
         The modern PostgreSQL default is 2 ms. Consider lowering it toward the

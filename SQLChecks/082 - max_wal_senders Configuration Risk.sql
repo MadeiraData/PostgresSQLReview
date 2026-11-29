@@ -15,6 +15,10 @@
         max_wal_senders, or max_wal_senders is set to 0, the server has little or
         no spare capacity to accept another one.
 
+    Business Impact: The server has little or no room to add a new standby copy or run
+        certain backups. During an incident this can delay recovery, and fixing it
+        requires a planned restart that briefly interrupts the application.
+
     Recommendations:
         Review current WAL sender usage against max_wal_senders together with
         max_replication_slots. Since PostgreSQL 12 WAL senders no longer count

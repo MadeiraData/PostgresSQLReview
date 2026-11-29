@@ -10,6 +10,10 @@
         What This Means: tables have a high dead tuple ratio.
         This may indicate autovacuum is not keeping up or long transactions exist.
 
+    Business Impact: Obsolete leftover data is piling up in these tables, so they take
+        more disk space than needed and the application and reports that use them may
+        run slower than they should.
+
     Recommendations:
         Investigate autovacuum behavior, table churn, and long-running transactions.
         Do not use VACUUM FULL as the default remediation.

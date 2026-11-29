@@ -16,6 +16,10 @@
    I/O-bound workloads and to diagnose slow queries, storage latency, cache
    efficiency, and read/write bottlenecks.
 
+   Business Impact: When the database slows down, the team cannot easily tell whether
+       slow storage is the cause, so performance problems take longer to diagnose
+       and may lead to costly guesses such as buying the wrong hardware.
+
    Recommendations:
    Consider enabling track_io_timing, especially for production systems where
    query performance troubleshooting is important. Test overhead in the target

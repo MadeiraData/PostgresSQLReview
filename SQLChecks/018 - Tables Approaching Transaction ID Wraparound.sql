@@ -19,6 +19,10 @@
         autovacuum-disabled table) sets the age for the whole database, so even one
         entry here is a genuine cluster-wide risk.
 
+    Business Impact: The database is moving toward a hard internal limit; if it is reached,
+        the database stops accepting changes until urgent maintenance finishes, which can
+        mean hours of downtime for orders and updates.
+
     Recommendations:
         Freeze the affected tables to advance relfrozenxid: run VACUUM (or VACUUM
         FREEZE) on them, prioritizing the oldest first, or let the anti-wraparound

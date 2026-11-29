@@ -16,6 +16,10 @@
         detecting brute-force authentication attempts), connection analysis, and
         correlating sessions with later log lines.
 
+    Business Impact: There is no record of who logged in to the database and when,
+        which makes break-in attempts harder to detect and investigate and can leave
+        gaps in security audit and compliance evidence.
+
     Recommendations:
         Enable connection logging according to your security and audit policy. On
         PostgreSQL 18 log_connections accepts a list of aspects (for example

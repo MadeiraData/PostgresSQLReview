@@ -18,6 +18,10 @@
    wraparound risk may increase. This is especially important on databases with
    many large or frequently updated tables.
 
+   Business Impact: The database's automatic clean-up is switched off or short of
+       capacity, so storage use and response times can grow over time, and if left
+       unchecked the database may eventually stop accepting changes, causing an outage.
+
    Recommendations:
    Review autovacuum_max_workers together with autovacuum_naptime,
    autovacuum_vacuum_cost_limit, autovacuum_vacuum_cost_delay, table churn,

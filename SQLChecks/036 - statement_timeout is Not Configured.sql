@@ -17,6 +17,10 @@
    periods. A statement timeout provides a safety mechanism that helps prevent
    individual queries from impacting overall database availability.
 
+   Business Impact: A single faulty or runaway request can keep running with no limit,
+       using up the server's capacity, so the application may slow down or become
+       unavailable for all customers until someone notices and stops it.
+
    Recommendations:
    Configure statement_timeout to a value appropriate for the workload.
    Consider applying different timeout values at the role, database, or

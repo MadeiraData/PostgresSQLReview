@@ -17,6 +17,10 @@
    Missing indexes can cause long-running statements, excessive locking, and
    poor performance during parent-table updates or deletes.
 
+   Business Impact: Deleting or changing certain records can take far longer than it
+       should and hold up other work, so the application may slow down or stall and
+       some customer actions may time out.
+
    Recommendations:
    Create indexes on foreign key referencing columns where appropriate,
    especially for active OLTP tables and large child tables.

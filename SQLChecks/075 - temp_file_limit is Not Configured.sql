@@ -15,6 +15,10 @@
         value is -1, meaning unlimited: no single query or session is capped in
         how much temporary file space it can use.
 
+    Business Impact: One badly written report or request can fill the server's disk on
+        its own, which can stop the database from saving changes and take the
+        application down for all customers.
+
     Recommendations:
         Configure temp_file_limit to a value that leaves comfortable headroom
         on the volume backing the temporary file directory (the pgsql_tmp

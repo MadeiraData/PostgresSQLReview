@@ -15,6 +15,10 @@
         pressure, inefficient queries, missing indexes, large scans, or a workload
         that does not fit well in shared buffers and OS cache.
 
+    Business Impact: Much of the data the application needs is read from slower storage
+        instead of memory, so pages and reports may respond more slowly and the business
+        may need more costly hardware to keep up.
+
     Recommendations:
         Review query patterns, indexes, table scans, and memory pressure.
         Investigate databases with high disk reads using pg_stat_statements if

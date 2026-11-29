@@ -18,6 +18,10 @@
    high, or checkpoint tuning should be reviewed. This can lead to write I/O
    spikes and latency instability.
 
+   Business Impact: Much of the database's internal housekeeping is forced by heavy
+       writing instead of running on schedule, which can cause periodic slowdowns and
+       response delays that customers may notice.
+
    Recommendations:
    Review max_wal_size, checkpoint_timeout, checkpoint_completion_target,
    WAL generation rate, log_checkpoints output, and storage latency. Consider

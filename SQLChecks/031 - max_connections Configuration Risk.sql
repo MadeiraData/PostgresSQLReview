@@ -18,6 +18,10 @@
    too high can reduce stability, increase context switching, and amplify memory
    usage during concurrent workloads.
 
+   Business Impact: The database allows far more simultaneous users than it can serve
+       well, so during traffic peaks it may run out of memory or slow down sharply,
+       risking an outage just when customer demand is highest.
+
    Recommendations:
    Review max_connections together with active connection usage, application
    concurrency, available RAM, work_mem, maintenance_work_mem, and connection

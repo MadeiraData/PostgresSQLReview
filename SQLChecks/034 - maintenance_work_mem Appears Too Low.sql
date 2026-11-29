@@ -16,6 +16,10 @@
    operations. If it is too small, PostgreSQL may need more passes or more
    temporary disk work during maintenance tasks, increasing runtime and I/O.
 
+   Business Impact: Routine database upkeep and planned changes take longer than
+       necessary, which can stretch maintenance windows and add background load
+       that slows the application while that work runs.
+
    Recommendations:
    Review maintenance_work_mem together with server RAM, maintenance workload,
    autovacuum settings, and concurrent maintenance operations. Consider

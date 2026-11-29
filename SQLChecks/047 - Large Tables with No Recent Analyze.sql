@@ -14,6 +14,10 @@
    large tables are not analyzed regularly, the planner may make poor estimates,
    choose inefficient joins or scans, and cause query performance regressions.
 
+   Business Impact: Requests that use these large tables can gradually become slower
+       and less predictable, so customers may see slow pages and reports may take
+       longer to finish.
+
    Recommendations:
    Review large tables with no recent analyze activity. Confirm that autovacuum
    and autoanalyze are enabled and keeping up. Consider running ANALYZE manually

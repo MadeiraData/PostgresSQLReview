@@ -16,6 +16,10 @@
    from waiting forever on lock contention and allows applications to handle
    blocking situations more predictably.
 
+   Business Impact: When one task holds up another, the waiting work can wait forever
+       instead of failing cleanly, so customer actions may hang and a single stuck
+       task can make parts of the application freeze.
+
    Recommendations:
    Consider configuring lock_timeout to a value appropriate for the workload.
    Evaluate application retry logic and transaction patterns before enabling

@@ -16,6 +16,10 @@
    If it is too low, PostgreSQL may avoid index scans even when they would be
    beneficial, potentially leading to inefficient query plans.
 
+   Business Impact: The database underestimates how much memory the server has, so it
+       may choose slower ways to fetch data, and some screens and reports can take
+       longer than they should.
+
    Recommendations:
    Review effective_cache_size together with total server RAM, shared_buffers,
    operating system cache, workload type, and concurrent services on the server.

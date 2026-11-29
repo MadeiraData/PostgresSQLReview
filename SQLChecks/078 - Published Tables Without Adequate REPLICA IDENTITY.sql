@@ -30,6 +30,10 @@
         replicas, multi-region fan-out, and near-zero-downtime major-version
         upgrades are built to avoid causing in the first place.
 
+    Business Impact: Some data being copied to other systems is set up in a way that makes
+        every change or deletion on it fail, so parts of the application can stop
+        working and the copies other teams rely on fall out of date.
+
     Recommendations:
         For each flagged table, either add a primary key (ALTER TABLE ...
         ADD CONSTRAINT ... PRIMARY KEY, ideally backed by a unique index

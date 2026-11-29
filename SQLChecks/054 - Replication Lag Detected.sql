@@ -19,6 +19,10 @@
    storage, replica resource pressure, long-running queries, or WAL apply
    bottlenecks.
 
+   Business Impact: A backup copy of the database is running behind the main one, so
+       if the main server fails, recent changes may be lost, and users reading from
+       the copy may see outdated information.
+
    Recommendations:
    Review replication lag together with replica health, network latency,
    storage performance, WAL generation rate, long-running queries on replicas,

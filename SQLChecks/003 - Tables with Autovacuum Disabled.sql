@@ -9,6 +9,10 @@
         What This Means: one or more user tables have autovacuum disabled.
         This can cause dead tuple accumulation, bloat, and stale statistics.
 
+    Business Impact: These tables miss routine automatic housekeeping, so over time they
+        grow larger, the screens and reports that use them get slower and storage costs
+        rise; left for long enough, this can put the database at risk of an outage.
+
     Recommendations:
         Review tables with autovacuum_enabled=false and enable autovacuum where possible.
         Keep autovacuum disabled only when a reliable manual process exists.

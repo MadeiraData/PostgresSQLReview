@@ -12,6 +12,10 @@
     What This Means: pg_stat_statements is missing or not fully enabled.
         Without it, workload-level query analysis is limited.
 
+    Business Impact: Without a record of which requests use the most time, the team is
+        slower to find the cause of slowdowns, so performance problems last longer and
+        tuning effort is harder to target.
+
     Recommendations:
         Enable pg_stat_statements using the appropriate PostgreSQL or managed-service configuration.
         This may require shared_preload_libraries, a restart, and CREATE EXTENSION in relevant databases.

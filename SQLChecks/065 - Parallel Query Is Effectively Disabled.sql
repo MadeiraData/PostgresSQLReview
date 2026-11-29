@@ -18,6 +18,10 @@
         seconds into minutes. (For a pure fast-OLTP workload parallelism is often
         unnecessary, so this may be intentional.)
 
+    Business Impact: Large reports and data-heavy requests cannot use the server's full
+        processing power, so they may take much longer than needed. For some workloads
+        this is a deliberate choice and has little effect.
+
     Recommendations:
         Confirm whether disabling parallelism was intentional for this workload. For
         analytical or mixed workloads, enable parallel query: max_parallel_workers_per_gather

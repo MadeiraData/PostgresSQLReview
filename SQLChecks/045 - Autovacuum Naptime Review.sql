@@ -15,6 +15,10 @@
    to table bloat, index bloat, suboptimal query plans, and increased
    maintenance pressure on busy systems.
 
+   Business Impact: The database checks for needed clean-up only rarely, so on busy
+       systems wasted storage can build up and screens and reports may gradually
+       become slower between clean-ups.
+
    Recommendations:
    Review autovacuum_naptime together with table churn, autovacuum worker
    capacity, dead tuple growth, and maintenance activity. Consider reducing

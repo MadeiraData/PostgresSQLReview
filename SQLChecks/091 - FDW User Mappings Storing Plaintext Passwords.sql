@@ -22,6 +22,10 @@
         privileges on the remote side than the local grant implies, turning a
         scoped FDW query permission into a path to remote compromise.
 
+    Business Impact: Passwords for connecting to other databases are stored in readable
+        form and copied into backups. If they leak, an attacker may reach those other
+        systems, creating breach and audit exposure.
+
     Recommendations:
         Where possible, avoid storing a password directly in the user mapping:
         use certificate-based authentication for the remote connection, a

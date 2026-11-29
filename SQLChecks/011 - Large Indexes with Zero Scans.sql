@@ -9,6 +9,10 @@
         What This Means: large indexes have zero recorded scans.
         This may indicate unused indexes, but counters must be validated before action.
 
+    Business Impact: Large lookup structures that appear unused still take disk space and
+        slow down every data change, adding storage and backup cost for no clear benefit;
+        this needs confirming before anything is removed.
+
     Recommendations:
         Validate over a full business cycle before dropping indexes.
         Check constraints, rare reports, maintenance jobs, and statistics reset time.

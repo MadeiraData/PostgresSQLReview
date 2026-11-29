@@ -15,6 +15,10 @@
    INSERT, UPDATE, DELETE, VACUUM, and autovacuum operations must maintain
    unnecessary index structures.
 
+   Business Impact: The database keeps identical extra copies of the same lookup data,
+       which wastes storage and makes every data change slightly slower, adding cost
+       without any benefit.
+
    Recommendations:
    Review each duplicate index group. Keep the index that is required by a
    constraint or actively used by queries, and drop redundant indexes only after

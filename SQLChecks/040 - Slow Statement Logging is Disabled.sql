@@ -16,6 +16,10 @@
    bottlenecks, and workload changes. Without it, performance troubleshooting
    often requires reactive investigation after issues occur.
 
+   Business Impact: When the application slows down, the team has no record of which
+       requests were slow, so incidents take longer to diagnose and customers are
+       affected for longer.
+
    Recommendations:
    Configure log_min_duration_statement to an appropriate threshold for the
    workload. Common starting values range from 500 ms to several seconds,

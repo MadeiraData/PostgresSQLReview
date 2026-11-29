@@ -17,6 +17,10 @@
    waste disk space and increase write overhead for INSERT, UPDATE, DELETE,
    VACUUM, and autovacuum operations.
 
+   Business Impact: Some lookup data in the database is probably kept twice in
+       overlapping form, which may waste storage and slow down data changes, adding
+       cost with little or no benefit.
+
    Recommendations:
    Review each overlapping index pair. Do not automatically drop indexes.
    Validate query usage, uniqueness, constraints, predicates, sort order,

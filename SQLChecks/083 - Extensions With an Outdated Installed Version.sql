@@ -15,6 +15,10 @@
         pg_extension still records the old version even though newer extension code is present.
         PostgreSQL never upgrades an installed extension's SQL objects on its own.
 
+    Business Impact: Some add-on components were never switched to their newer version,
+        so bug and security fixes already on the server are not in effect, which may
+        leave known problems and audit findings open.
+
     Recommendations:
         Review each outdated extension and run ALTER EXTENSION <name> UPDATE (optionally
         TO '<version>') during a maintenance window to bring the installed objects in line

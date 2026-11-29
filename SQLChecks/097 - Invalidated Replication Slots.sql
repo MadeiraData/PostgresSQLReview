@@ -31,6 +31,10 @@
         happens - the failure surfaces later and loudly, when whatever
         depended on that slot stops receiving data.
 
+    Business Impact: A standby copy or data feed has permanently lost its connection and
+        no longer receives changes. Systems that rely on it are out of date, and
+        rebuilding it can take hours, reducing protection against outages meanwhile.
+
     Recommendations:
         Treat any slot with wal_status = 'lost' as already broken, not merely
         at risk: identify the consumer that owned it and rebuild it from a

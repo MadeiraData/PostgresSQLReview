@@ -24,6 +24,10 @@
         completely and irrecoverably, with no error at write time to hint
         that anything was ever at risk.
 
+    Business Impact: Some data is stored in a fast but unprotected way. If it is not
+        throwaway data, a server crash or switch to a standby server can erase it
+        completely, and normal backups cannot bring it back.
+
     Recommendations:
         Review each listed relation with the table/schema owner and confirm
         its contents are genuinely disposable or can be cheaply regenerated

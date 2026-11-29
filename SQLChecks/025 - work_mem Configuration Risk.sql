@@ -21,6 +21,10 @@
         the risk of memory pressure, swapping, out-of-memory events, or degraded
         database performance.
 
+    Business Impact: At busy times the database could try to use more memory than the
+        server has, which can slow everything down sharply or crash the database and
+        cause an outage for customers.
+
     Recommendations:
         Review work_mem together with max_connections, active workload concurrency,
         query patterns, and temporary file usage.

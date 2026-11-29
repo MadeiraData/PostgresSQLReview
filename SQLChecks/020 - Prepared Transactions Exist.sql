@@ -15,6 +15,10 @@
         If they remain open for a long time, they can hold locks, retain transaction IDs,
         prevent vacuum cleanup, increase bloat, and create operational risk.
 
+    Business Impact: Some half-finished work is waiting for a final decision; if it is
+        forgotten, it never finishes on its own, even after a restart, and can block users'
+        changes and slowly degrade the database over time.
+
     Recommendations:
         Review each prepared transaction and confirm whether it is still required.
         Commit or roll back old prepared transactions after validating with the

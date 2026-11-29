@@ -17,6 +17,10 @@
    PostgreSQL is still running with the previous value. This can affect memory,
    WAL, replication, logging, and other important server behavior.
 
+   Business Impact: Changes the team believes are in effect are not active yet, so the
+       database may not behave as expected, and any unplanned restart could suddenly
+       apply untested changes.
+
    Recommendations:
    Review all settings where pending_restart is true. Confirm whether the
    pending values are intentional, schedule a controlled restart if needed, and

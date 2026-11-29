@@ -10,6 +10,10 @@
         What This Means: large tables show possible bloat indicators.
         This is an approximate signal based on PostgreSQL statistics, not exact bloat measurement.
 
+    Business Impact: These large tables appear to hold a lot of wasted space, which raises
+        storage cost, makes backups and reports slower and may make the application respond
+        more slowly than it should.
+
     Recommendations:
         Investigate autovacuum behavior, table churn, and long transactions.
         Consider VACUUM, REINDEX CONCURRENTLY, pg_repack, or planned maintenance options.

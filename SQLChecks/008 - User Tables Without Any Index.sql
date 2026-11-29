@@ -9,6 +9,10 @@
         What This Means: user tables were found without any indexes.
         This may cause full table scans and poor performance as data grows.
 
+    Business Impact: With no fast way to look up data in these tables, the database must
+        read every row for each request, so related pages and reports get slower as data
+        grows and use more server resources than necessary.
+
     Recommendations:
         Review access patterns before adding indexes.
         For large active tables, prefer CREATE INDEX CONCURRENTLY where appropriate.

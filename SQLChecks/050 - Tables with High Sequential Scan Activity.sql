@@ -18,6 +18,10 @@
    should be reviewed together with table size, rows read, index usage, and query
    patterns before deciding whether indexing or query tuning is required.
 
+   Business Impact: The database may be reading far more data than needed to answer
+       common requests, which can slow pages for customers and waste server capacity
+       the business pays for.
+
    Recommendations:
    Review tables with high sequential scan activity. Use pg_stat_statements,
    execution plans, and application query patterns to identify whether indexes,

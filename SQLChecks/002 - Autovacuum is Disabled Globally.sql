@@ -9,6 +9,10 @@
         What This Means: autovacuum is disabled globally.
         This can cause bloat, stale statistics, and wraparound risk.
 
+    Business Impact: Without its automatic housekeeping, the database gradually slows down
+        and uses ever more disk, and it can eventually be forced to stop accepting changes,
+        halting orders and updates until emergency work is done.
+
     Recommendations:
         Enable autovacuum unless a documented manual maintenance process exists.
         Review autovacuum settings before changing cluster-wide configuration.

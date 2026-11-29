@@ -19,6 +19,10 @@
         instances upgraded from an earlier version, or any schema where CREATE
         was explicitly (re-)granted to PUBLIC, remain open.
 
+    Business Impact: Any user who can log in can place their own items in shared areas
+        of the database that the application may use by mistake, which can let a
+        low-level account gain wider access and creates security and audit exposure.
+
     Recommendations:
         Revoke CREATE from PUBLIC on the affected schema(s): REVOKE CREATE ON
         SCHEMA <schema> FROM PUBLIC. Grant CREATE only to the specific roles or

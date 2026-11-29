@@ -18,6 +18,10 @@
    space is exhausted. This can cause database outages and interrupt backup or
    replication operations.
 
+   Business Impact: A leftover link to a copy or data feed that is no longer reading
+       makes the database keep old data on disk, which can fill the disk, stop the
+       database and take the application offline.
+
    Recommendations:
    Review each inactive replication slot and confirm whether it is still needed.
    Drop abandoned slots only after validating with the application, backup,

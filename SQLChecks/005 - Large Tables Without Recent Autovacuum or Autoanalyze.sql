@@ -10,6 +10,10 @@
         What This Means: large tables do not show recent autovacuum or autoanalyze activity.
         Missing maintenance activity can lead to stale statistics and poor query plans.
 
+    Business Impact: Large tables are not being kept in shape automatically, so the
+        database may choose slow ways to answer requests, leading to slower pages and
+        reports and wasted server capacity.
+
     Recommendations:
         Review autovacuum configuration and table-level storage parameters.
         Confirm whether manual maintenance or recent statistics reset explains the result.

@@ -24,6 +24,10 @@
         max_locks_per_transaction, even though those other sessions did nothing
         wrong -- this is a cluster-wide outage triggered by a single operation.
 
+    Business Impact: A single routine task, such as a backup or a software release, can
+        use up a shared database resource and cause every other user of the database to
+        get errors, creating an outage for the whole application.
+
     Recommendations:
         Increase max_locks_per_transaction so the shared lock table comfortably
         exceeds the number of relations a single full-database operation would
